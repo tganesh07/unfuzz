@@ -1,0 +1,107 @@
+export type ToolSlug =
+  | "sql-formatter"
+  | "json-formatter"
+  | "xml-formatter"
+  | "url-encoder";
+
+export type EditorLanguage = "sql" | "json" | "xml" | "plain";
+
+export type IndentOption = "2" | "4" | "tab";
+
+export type SqlDialect =
+  | "sql"
+  | "postgresql"
+  | "mysql"
+  | "tsql"
+  | "sqlite"
+  | "bigquery"
+  | "plsql";
+
+export type SqlKeywordCase = "upper" | "lower" | "preserve";
+
+export interface SqlFormatterOptions {
+  dialect: SqlDialect;
+  indent: IndentOption;
+  keywordCase: SqlKeywordCase;
+}
+
+export type JsonMode = "prettify" | "minify";
+
+export interface JsonFormatterOptions {
+  mode: JsonMode;
+  indent: IndentOption;
+  sortKeys: boolean;
+}
+
+export type XmlMode = "prettify" | "minify";
+
+export interface XmlFormatterOptions {
+  mode: XmlMode;
+  indent: IndentOption;
+  inlineText: boolean;
+}
+
+export type UrlMode = "encode" | "decode";
+export type UrlScope = "component" | "full";
+
+export interface UrlEncoderOptions {
+  mode: UrlMode;
+  scope: UrlScope;
+  spaceAsPlus: boolean;
+}
+
+export type ToolOptionsMap = {
+  "sql-formatter": SqlFormatterOptions;
+  "json-formatter": JsonFormatterOptions;
+  "xml-formatter": XmlFormatterOptions;
+  "url-encoder": UrlEncoderOptions;
+};
+
+export interface FormatError {
+  message: string;
+  line?: number;
+  column?: number;
+}
+
+export type FormatResult =
+  | {
+      ok: true;
+      output: string;
+      statusLabel?: string;
+    }
+  | {
+      ok: false;
+      output: string;
+      error: FormatError;
+    };
+
+export interface TextMetrics {
+  lines: number;
+  chars: number;
+  bytes: number;
+}
+
+export interface ToolDefinition<S extends ToolSlug = ToolSlug> {
+  slug: S;
+  name: string;
+  shortName: string;
+  badge: string;
+  tagline: string;
+  description: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: readonly string[];
+  language: EditorLanguage;
+  inputLabel: string;
+  outputLabel: string;
+  inputPlaceholder: string;
+  sampleInput: string;
+  defaultOptions: ToolOptionsMap[S];
+  features: readonly string[];
+  run: (input: string, options: ToolOptionsMap[S]) => FormatResult;
+}
+
+export type AnyToolDefinition = {
+  [K in ToolSlug]: ToolDefinition<K>;
+}[ToolSlug];
+

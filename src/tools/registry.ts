@@ -1,0 +1,156 @@
+import { DEFAULT_JSON_OPTIONS, formatJson, JSON_SAMPLE_INPUT } from "./json";
+import { DEFAULT_SQL_OPTIONS, formatSql, SQL_SAMPLE_INPUT } from "./sql";
+import type { AnyToolDefinition, ToolDefinition, ToolSlug } from "./types";
+import { DEFAULT_URL_OPTIONS, transformUrl, URL_SAMPLE_INPUT } from "./url";
+import { DEFAULT_XML_OPTIONS, formatXml, XML_SAMPLE_INPUT } from "./xml";
+
+export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
+  "sql-formatter": {
+    slug: "sql-formatter",
+    name: "SQL Formatter",
+    shortName: "SQL",
+    badge: "7 Dialects",
+    tagline: "Beautify queries across Standard SQL, PostgreSQL, MySQL, BigQuery, and more.",
+    description:
+      "Format complex SQL queries locally with dialect awareness, customizable indentation, and keyword casing.",
+    seoTitle: "SQL Formatter — Online SQL Beautifier (100% Client-Side)",
+    seoDescription:
+      "Format and beautify Standard SQL, PostgreSQL, MySQL, T-SQL, SQLite, BigQuery, and PL/SQL queries directly in your browser with zero server calls.",
+    keywords: [
+      "sql formatter",
+      "sql beautifier",
+      "postgresql formatter",
+      "mysql formatter",
+      "bigquery sql formatter",
+      "client-side sql formatter",
+    ],
+    language: "sql",
+    inputLabel: "SQL Input",
+    outputLabel: "Formatted SQL",
+    inputPlaceholder: "Paste a SQL query to format locally...",
+    sampleInput: SQL_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_SQL_OPTIONS,
+    features: [
+      "Standard SQL, PostgreSQL, MySQL, T-SQL, SQLite, BigQuery & PL/SQL",
+      "2-space, 4-space, or Tab indentation",
+      "UPPER, lower, or Keep keyword casing",
+    ],
+    run: formatSql,
+  },
+  "json-formatter": {
+    slug: "json-formatter",
+    name: "JSON Formatter & Validator",
+    shortName: "JSON",
+    badge: "Validate & Sort",
+    tagline: "Prettify, minify, recursively sort keys, and pinpoint syntax errors inline.",
+    description:
+      "Validate and format JSON payloads instantly with recursive key sorting, indentation control, and line/column error reporting.",
+    seoTitle: "JSON Formatter & Validator — Prettify, Minify & Sort Keys",
+    seoDescription:
+      "Validate, prettify, minify, and recursively sort JSON keys 100% locally in your browser with line-and-column syntax diagnostics.",
+    keywords: [
+      "json formatter",
+      "json validator",
+      "json prettifier",
+      "json minifier",
+      "sort json keys",
+      "privacy-first json tool",
+    ],
+    language: "json",
+    inputLabel: "JSON Input",
+    outputLabel: "Formatted JSON",
+    inputPlaceholder: "Paste JSON payload to validate and format locally...",
+    sampleInput: JSON_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_JSON_OPTIONS,
+    features: [
+      "Instant Prettify & Minify modes",
+      "Recursive alphabetical key sorting",
+      "Inline syntax error banner with line & column",
+    ],
+    run: formatJson,
+  },
+  "xml-formatter": {
+    slug: "xml-formatter",
+    name: "XML Formatter & Validator",
+    shortName: "XML",
+    badge: "Strict DOM Check",
+    tagline: "Format and strictly validate XML documents while preserving CDATA and comments.",
+    description:
+      "Prettify or minify XML with strict browser DOMParser validation, configurable indentation, and inline text node control.",
+    seoTitle: "XML Formatter & Validator — Strict In-Browser XML Beautifier",
+    seoDescription:
+      "Format, minify, and strictly validate XML documents in your browser using DOMParser and xml-formatter with zero backend uploads.",
+    keywords: [
+      "xml formatter",
+      "xml validator",
+      "xml beautifier",
+      "xml minifier",
+      "strict xml parser",
+      "client-side xml formatter",
+    ],
+    language: "xml",
+    inputLabel: "XML Input",
+    outputLabel: "Formatted XML",
+    inputPlaceholder: "Paste XML document to validate and format locally...",
+    sampleInput: XML_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_XML_OPTIONS,
+    features: [
+      "Strict DOMParser + XML parser validation",
+      "Prettify or Minify with inline text control",
+      "Preserves declarations, comments & CDATA",
+    ],
+    run: formatXml,
+  },
+  "url-encoder": {
+    slug: "url-encoder",
+    name: "URL Encode / Decode",
+    shortName: "URL",
+    badge: "Component & URI",
+    tagline: "Percent-encode or decode URI components and full URLs with one-click swap.",
+    description:
+      "Safely encode and decode query parameters or complete URLs with optional form-style '+' space handling and instant round-trip swap.",
+    seoTitle: "URL Encoder & Decoder — Component & Full URI Percent Encoding",
+    seoDescription:
+      "Encode and decode URL components or full URIs locally in your browser with Space-as-'+' support and one-click round-trip swap.",
+    keywords: [
+      "url encoder",
+      "url decoder",
+      "encodeURIComponent",
+      "encodeURI",
+      "percent encoding",
+      "query string encoder",
+    ],
+    language: "plain",
+    inputLabel: "Source Text / URL",
+    outputLabel: "Result",
+    inputPlaceholder: "Paste a URL, query parameter, or encoded string...",
+    sampleInput: URL_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_URL_OPTIONS,
+    features: [
+      "Component (encodeURIComponent) vs Full URI (encodeURI)",
+      "Optional Space as '+' form-encoding mode",
+      "One-click Swap to round-trip output back to input",
+    ],
+    run: transformUrl,
+  },
+};
+
+export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
+  TOOL_REGISTRY["sql-formatter"],
+  TOOL_REGISTRY["json-formatter"],
+  TOOL_REGISTRY["xml-formatter"],
+  TOOL_REGISTRY["url-encoder"],
+];
+
+export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);
+
+export function isToolSlug(value: string): value is ToolSlug {
+  return Object.prototype.hasOwnProperty.call(TOOL_REGISTRY, value);
+}
+
+export function getToolBySlug(slug: string): AnyToolDefinition | undefined {
+  if (!isToolSlug(slug)) {
+    return undefined;
+  }
+  return TOOL_REGISTRY[slug];
+}

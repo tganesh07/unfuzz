@@ -1,0 +1,642 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { formatJson, DEFAULT_JSON_OPTIONS } from "@/tools/json";
+import { formatBytes, measureText } from "@/tools/metrics";
+import { TOOL_REGISTRY } from "@/tools/registry";
+import {
+  DEFAULT_SQL_OPTIONS,
+  formatSql,
+  SQL_DIALECTS,
+  SQL_KEYWORD_CASES,
+} from "@/tools/sql";
+import type {
+  FormatResult,
+  IndentOption,
+  JsonFormatterOptions,
+  SqlDialect,
+  SqlFormatterOptions,
+  SqlKeywordCase,
+  ToolSlug,
+  UrlEncoderOptions,
+  XmlFormatterOptions,
+} from "@/tools/types";
+import { DEFAULT_URL_OPTIONS, transformUrl } from "@/tools/url";
+import { DEFAULT_XML_OPTIONS, formatXml } from "@/tools/xml";
+import { CodeEditor } from "./CodeEditor";
+import {
+  AlertIcon,
+  CheckIcon,
+  CopyIcon,
+  PasteIcon,
+  SparkleIcon,
+  SwapIcon,
+  TrashIcon,
+} from "./Icons";
+
+const INDENT_CHOICES: ReadonlyArray<{ value: IndentOption; label: string }> = [
+  { value: "2", label: "2 sp" },
+  { value: "4", label: "4 sp" },
+  { value: "tab", label: "Tab" },
+];
+
+interface ToolWorkbenchProps {
+  slug: ToolSlug;
+}
+
+export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
+  const tool = TOOL_REGISTRY[slug];
+
+  const [input, setInput] = useState<string>(tool.sampleInput);
+  const [sqlOptions, setSqlOptions] =
+    useState<SqlFormatterOptions>(DEFAULT_SQL_OPTIONS);
+  const [jsonOptions, setJsonOptions] =
+    useState<JsonFormatterOptions>(DEFAULT_JSON_OPTIONS);
+  const [xmlOptions, setXmlOptions] =
+    useState<XmlFormatterOptions>(DEFAULT_XML_OPTIONS);
+  const [urlOptions, setUrlOptions] =
+    useState<UrlEncoderOptions>(DEFAULT_URL_OPTIONS);
+
+  const [copied, setCopied] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  const noticeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showNotice = useCallback((message: string) => {
+    setNotice(message);
+    if (noticeTimerRef.current !== null) {
+      window.clearTimeout(noticeTimerRef.current);
+    }
+    noticeTimerRef.current = window.setTimeout(() => {
+      setNotice(null);
+    }, 3200);
+  }, []);
+
+  const result = useMemo<FormatResult>(() => {
+    switch (slug) {
+      case "sql-formatter":
+        return formatSql(input, sqlOptions);
+      case "json-formatter":
+        return formatJson(input, jsonOptions);
+      case "xml-formatter":
+        return formatXml(input, xmlOptions);
+      case "url-encoder":
+        return transformUrl(input, urlOptions);
+    }
+  }, [slug, input, sqlOptions, jsonOptions, xmlOptions, urlOptions]);
+
+  const output = result.ok ? result.output : "";
+  const inputMetrics = useMemo(() => measureText(input), [input]);
+  const outputMetrics = useMemo(() => measureText(output), [output]);
+
+  const handleLoadSample = useCallback(() => {
+    setInput(tool.sampleInput);
+    if (slug === "url-encoder") {
+      setUrlOptions((prev) => ({ ...prev, mode: "encode" }));
+    }
+  }, [slug, tool.sampleInput]);
+
+  const handlePaste = useCallback(async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard?.readText) {
+      showNotice("Clipboard read is unavailable in this browser. Use Cmd/Ctrl+V in the input editor.");
+      return;
+    }
+
+    try {
+      const text = await navigator.clipboard.readText();
+      setInput(text);
+    } catch {
+      showNotice("Clipboard permission denied. Press Cmd/Ctrl+V directly in the input editor.");
+    }
+  }, [showNotice]);
+
+  const handleSwap = useCallback(() => {
+    if (!output) {
+      return;
+    }
+    setInput(output);
+    if (slug === "url-encoder") {
+      setUrlOptions((prev) => ({
+        ...prev,
+        mode: prev.mode === "encode" ? "decode" : "encode",
+      }));
+    }
+  }, [output, slug]);
+
+  const handleClear = useCallback(() => {
+    setInput("");
+  }, []);
+
+  const handleCopy = useCallback(async () => {
+    if (!output) {
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+      }, 1800);
+    } catch {
+      showNotice("Unable to copy automatically. Select output text and press Cmd/Ctrl+C.");
+    }
+  }, [output, showNotice]);
+
+  const statusState = !result.ok
+    ? "error"
+    : input.length === 0
+      ? "idle"
+      : "ok";
+
+  const statusText = !result.ok
+    ? "Invalid Input"
+    : (result.statusLabel ?? "Ready");
+
+  const indentDisabled =
+    (slug === "json-formatter" && jsonOptions.mode === "minify") ||
+    (slug === "xml-formatter" && xmlOptions.mode === "minify");
+
+  return (
+    <section className="workbench" aria-label={`${tool.name} workbench`}>
+      {/* Control Toolbar */}
+      <div className="workbench-toolbar">
+        <div className="toolbar-group" role="group" aria-label="Tool options">
+          {slug === "sql-formatter" && (
+            <>
+              <label className="control-field">
+                <span className="control-label">Dialect</span>
+                <select
+                  className="select-control"
+                  value={sqlOptions.dialect}
+                  onChange={(e) =>
+                    setSqlOptions((prev) => ({
+                      ...prev,
+                      dialect: e.target.value as SqlDialect,
+                    }))
+                  }
+                >
+                  {SQL_DIALECTS.map((dialect) => (
+                    <option key={dialect.value} value={dialect.value}>
+                      {dialect.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <div className="control-field">
+                <span className="control-label">Indent</span>
+                <div className="segmented" role="group" aria-label="Indentation">
+                  {INDENT_CHOICES.map((choice) => (
+                    <button
+                      key={choice.value}
+                      type="button"
+                      className="segmented-btn"
+                      data-active={sqlOptions.indent === choice.value}
+                      onClick={() =>
+                        setSqlOptions((prev) => ({
+                          ...prev,
+                          indent: choice.value,
+                        }))
+                      }
+                    >
+                      {choice.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="control-field">
+                <span className="control-label">Keywords</span>
+                <div className="segmented" role="group" aria-label="Keyword case">
+                  {SQL_KEYWORD_CASES.map((kc) => (
+                    <button
+                      key={kc.value}
+                      type="button"
+                      className="segmented-btn"
+                      data-active={sqlOptions.keywordCase === kc.value}
+                      onClick={() =>
+                        setSqlOptions((prev) => ({
+                          ...prev,
+                          keywordCase: kc.value as SqlKeywordCase,
+                        }))
+                      }
+                    >
+                      {kc.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {slug === "json-formatter" && (
+            <>
+              <div className="control-field">
+                <span className="control-label">Mode</span>
+                <div className="segmented" role="group" aria-label="JSON mode">
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={jsonOptions.mode === "prettify"}
+                    onClick={() =>
+                      setJsonOptions((prev) => ({ ...prev, mode: "prettify" }))
+                    }
+                  >
+                    Prettify
+                  </button>
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={jsonOptions.mode === "minify"}
+                    onClick={() =>
+                      setJsonOptions((prev) => ({ ...prev, mode: "minify" }))
+                    }
+                  >
+                    Minify
+                  </button>
+                </div>
+              </div>
+
+              <div className="control-field">
+                <span className="control-label">Indent</span>
+                <div className="segmented" role="group" aria-label="Indentation">
+                  {INDENT_CHOICES.map((choice) => (
+                    <button
+                      key={choice.value}
+                      type="button"
+                      className="segmented-btn"
+                      disabled={indentDisabled}
+                      data-active={jsonOptions.indent === choice.value}
+                      onClick={() =>
+                        setJsonOptions((prev) => ({
+                          ...prev,
+                          indent: choice.value,
+                        }))
+                      }
+                    >
+                      {choice.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="toggle-chip"
+                role="switch"
+                aria-checked={jsonOptions.sortKeys}
+                data-checked={jsonOptions.sortKeys}
+                onClick={() =>
+                  setJsonOptions((prev) => ({
+                    ...prev,
+                    sortKeys: !prev.sortKeys,
+                  }))
+                }
+              >
+                <span className="toggle-indicator" aria-hidden="true">
+                  {jsonOptions.sortKeys ? "✓" : ""}
+                </span>
+                <span>Sort keys</span>
+              </button>
+            </>
+          )}
+
+          {slug === "xml-formatter" && (
+            <>
+              <div className="control-field">
+                <span className="control-label">Mode</span>
+                <div className="segmented" role="group" aria-label="XML mode">
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={xmlOptions.mode === "prettify"}
+                    onClick={() =>
+                      setXmlOptions((prev) => ({ ...prev, mode: "prettify" }))
+                    }
+                  >
+                    Prettify
+                  </button>
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={xmlOptions.mode === "minify"}
+                    onClick={() =>
+                      setXmlOptions((prev) => ({ ...prev, mode: "minify" }))
+                    }
+                  >
+                    Minify
+                  </button>
+                </div>
+              </div>
+
+              <div className="control-field">
+                <span className="control-label">Indent</span>
+                <div className="segmented" role="group" aria-label="Indentation">
+                  {INDENT_CHOICES.map((choice) => (
+                    <button
+                      key={choice.value}
+                      type="button"
+                      className="segmented-btn"
+                      disabled={indentDisabled}
+                      data-active={xmlOptions.indent === choice.value}
+                      onClick={() =>
+                        setXmlOptions((prev) => ({
+                          ...prev,
+                          indent: choice.value,
+                        }))
+                      }
+                    >
+                      {choice.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="toggle-chip"
+                role="switch"
+                aria-checked={xmlOptions.inlineText}
+                data-checked={xmlOptions.inlineText}
+                disabled={xmlOptions.mode === "minify"}
+                onClick={() =>
+                  setXmlOptions((prev) => ({
+                    ...prev,
+                    inlineText: !prev.inlineText,
+                  }))
+                }
+              >
+                <span className="toggle-indicator" aria-hidden="true">
+                  {xmlOptions.inlineText ? "✓" : ""}
+                </span>
+                <span>Inline text</span>
+              </button>
+            </>
+          )}
+
+          {slug === "url-encoder" && (
+            <>
+              <div className="control-field">
+                <span className="control-label">Action</span>
+                <div className="segmented" role="group" aria-label="URL action">
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={urlOptions.mode === "encode"}
+                    onClick={() =>
+                      setUrlOptions((prev) => ({ ...prev, mode: "encode" }))
+                    }
+                  >
+                    Encode
+                  </button>
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={urlOptions.mode === "decode"}
+                    onClick={() =>
+                      setUrlOptions((prev) => ({ ...prev, mode: "decode" }))
+                    }
+                  >
+                    Decode
+                  </button>
+                </div>
+              </div>
+
+              <div className="control-field">
+                <span className="control-label">Scope</span>
+                <div className="segmented" role="group" aria-label="URL scope">
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={urlOptions.scope === "component"}
+                    onClick={() =>
+                      setUrlOptions((prev) => ({ ...prev, scope: "component" }))
+                    }
+                  >
+                    Component
+                  </button>
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={urlOptions.scope === "full"}
+                    onClick={() =>
+                      setUrlOptions((prev) => ({ ...prev, scope: "full" }))
+                    }
+                  >
+                    Full URI
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="toggle-chip"
+                role="switch"
+                aria-checked={urlOptions.spaceAsPlus}
+                data-checked={urlOptions.spaceAsPlus}
+                onClick={() =>
+                  setUrlOptions((prev) => ({
+                    ...prev,
+                    spaceAsPlus: !prev.spaceAsPlus,
+                  }))
+                }
+              >
+                <span className="toggle-indicator" aria-hidden="true">
+                  {urlOptions.spaceAsPlus ? "✓" : ""}
+                </span>
+                <span>Space as +</span>
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Utility Action Buttons */}
+        <div className="toolbar-group" role="group" aria-label="Editor actions">
+          <button
+            type="button"
+            className="btn"
+            onClick={handleLoadSample}
+            title="Load sample payload"
+          >
+            <SparkleIcon />
+            <span>Sample</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn"
+            onClick={handlePaste}
+            title="Paste from clipboard"
+          >
+            <PasteIcon />
+            <span>Paste</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn"
+            onClick={handleSwap}
+            disabled={!output}
+            title={
+              slug === "url-encoder"
+                ? "Move output to input and flip Encode/Decode"
+                : "Move formatted output back to input"
+            }
+          >
+            <SwapIcon />
+            <span>Swap</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={handleClear}
+            disabled={input.length === 0}
+            title="Clear input and output"
+          >
+            <TrashIcon />
+            <span>Clear</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleCopy}
+            disabled={!output}
+            title="Copy output to clipboard"
+          >
+            {copied ? <CheckIcon /> : <CopyIcon />}
+            <span>{copied ? "Copied" : "Copy"}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Inline Error Banner */}
+      {!result.ok && (
+        <div className="error-banner" role="alert">
+          <AlertIcon />
+          <div className="error-banner-body">
+            <span className="error-banner-title">Validation Error</span>
+            {result.error.line !== undefined && (
+              <span className="error-location">
+                Line {result.error.line}
+                {result.error.column !== undefined
+                  ? `, Col ${result.error.column}`
+                  : ""}
+              </span>
+            )}
+            <span className="error-message">{result.error.message}</span>
+          </div>
+        </div>
+      )}
+
+      {/* Optional Clipboard Notice */}
+      {notice && (
+        <div className="notice-banner" role="status">
+          <span>{notice}</span>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => setNotice(null)}
+            aria-label="Dismiss notice"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Side-by-Side CodeMirror 6 Panes */}
+      <div className="editor-split">
+        <div className="editor-pane">
+          <div className="pane-header">
+            <span className="pane-title">
+              <span>{tool.inputLabel}</span>
+              <span className="pane-lang-tag">{tool.language}</span>
+            </span>
+            <span className="pane-mini-metrics">
+              {inputMetrics.lines} ln · {inputMetrics.chars} ch ·{" "}
+              {formatBytes(inputMetrics.bytes)}
+            </span>
+          </div>
+          <div className="editor-host">
+            <CodeEditor
+              value={input}
+              onChange={setInput}
+              language={tool.language}
+              sqlDialect={
+                slug === "sql-formatter" ? sqlOptions.dialect : undefined
+              }
+              placeholder={tool.inputPlaceholder}
+              ariaLabel={tool.inputLabel}
+            />
+          </div>
+        </div>
+
+        <div className="editor-pane">
+          <div className="pane-header">
+            <span className="pane-title">
+              <span>{tool.outputLabel}</span>
+              <span className="pane-lang-tag">Read-only</span>
+            </span>
+            <span className="pane-mini-metrics">
+              {outputMetrics.lines} ln · {outputMetrics.chars} ch ·{" "}
+              {formatBytes(outputMetrics.bytes)}
+            </span>
+          </div>
+          <div className="editor-host">
+            <CodeEditor
+              value={output}
+              language={tool.language}
+              sqlDialect={
+                slug === "sql-formatter" ? sqlOptions.dialect : undefined
+              }
+              readOnly
+              placeholder="Formatted output will appear here..."
+              ariaLabel={tool.outputLabel}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Live Status Footer */}
+      <div className="workbench-footer" aria-live="polite">
+        <span className="status-pill" data-state={statusState}>
+          <span className="status-dot" aria-hidden="true" />
+          <span>{statusText}</span>
+        </span>
+
+        <div className="footer-metrics-row">
+          <span className="metric-group">
+            <span className="metric-label">Input:</span>
+            <span className="metric-value">
+              {inputMetrics.lines} lines · {inputMetrics.chars} chars ·{" "}
+              {formatBytes(inputMetrics.bytes)}
+            </span>
+          </span>
+          <span className="metric-group">
+            <span className="metric-label">Output:</span>
+            <span className="metric-value">
+              {outputMetrics.lines} lines · {outputMetrics.chars} chars ·{" "}
+              {formatBytes(outputMetrics.bytes)}
+            </span>
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
