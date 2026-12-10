@@ -155,12 +155,11 @@ kbd {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
   height: var(--header-height);
-  background-color: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 .site-header-inner {
@@ -208,7 +207,7 @@ kbd {
   padding: 1px 6px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-elevated);
 }
 
 .header-nav {
@@ -260,7 +259,7 @@ kbd {
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-elevated);
   color: var(--text-secondary);
   font-size: 0.75rem;
   font-weight: 500;
@@ -283,7 +282,7 @@ kbd {
   padding: 0 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-elevated);
   color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.8rem;
