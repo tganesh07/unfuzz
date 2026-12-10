@@ -6,6 +6,7 @@ import { formatBytes, measureText } from "@/tools/metrics";
 import { TOOL_REGISTRY } from "@/tools/registry";
 import {
   DEFAULT_SQL_OPTIONS,
+  detectSqlDialect,
   formatSql,
   SQL_DIALECTS,
   SQL_KEYWORD_CASES,
@@ -95,6 +96,15 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
         return transformUrl(input, urlOptions);
     }
   }, [slug, input, sqlOptions, jsonOptions, xmlOptions, urlOptions]);
+
+  const effectiveSqlDialect = useMemo<SqlDialect | undefined>(() => {
+    if (slug !== "sql-formatter") {
+      return undefined;
+    }
+    return sqlOptions.dialect === "auto"
+      ? detectSqlDialect(input)
+      : sqlOptions.dialect;
+  }, [slug, sqlOptions.dialect, input]);
 
   const output = result.ok ? result.output : "";
   const inputMetrics = useMemo(() => measureText(input), [input]);
@@ -578,9 +588,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
               value={input}
               onChange={setInput}
               language={tool.language}
-              sqlDialect={
-                slug === "sql-formatter" ? sqlOptions.dialect : undefined
-              }
+              sqlDialect={effectiveSqlDialect}
               placeholder={tool.inputPlaceholder}
               ariaLabel={tool.inputLabel}
             />
@@ -602,9 +610,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
             <CodeEditor
               value={output}
               language={tool.language}
-              sqlDialect={
-                slug === "sql-formatter" ? sqlOptions.dialect : undefined
-              }
+              sqlDialect={effectiveSqlDialect}
               readOnly
               placeholder="Formatted output will appear here..."
               ariaLabel={tool.outputLabel}

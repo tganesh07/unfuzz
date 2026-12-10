@@ -192,6 +192,7 @@ function resolveSqlDialect(dialect?: SqlDialect) {
       return SQLite;
     case "plsql":
       return PLSQL;
+    case "auto":
     case "bigquery":
     case "sql":
     default:

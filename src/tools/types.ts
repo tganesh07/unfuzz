@@ -8,7 +8,7 @@ export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
 export type IndentOption = "2" | "4" | "tab";
 
-export type SqlDialect =
+export type ExplicitSqlDialect =
   | "sql"
   | "postgresql"
   | "mysql"
@@ -16,6 +16,8 @@ export type SqlDialect =
   | "sqlite"
   | "bigquery"
   | "plsql";
+
+export type SqlDialect = "auto" | ExplicitSqlDialect;
 
 export type SqlKeywordCase = "upper" | "lower" | "preserve";
 
