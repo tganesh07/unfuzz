@@ -12,6 +12,7 @@
 | **JSON Formatter & Validator** | `/json-formatter/` | Prettify & Minify, 2/4/Tab indent, recursive `Sort keys`, inline syntax error banner with line & column |
 | **XML Formatter & Validator** | `/xml-formatter/` | Strict `DOMParser` + `xml-formatter` validation, Prettify & Minify, 2/4/Tab indent, `Inline text` toggle, CDATA & comment preservation |
 | **URL Encode / Decode** | `/url-encoder/` | Encode & Decode, Component (`encodeURIComponent`) vs Full URI (`encodeURI`), `Space as +` toggle, one-click round-trip Swap |
+| **String & Code Compare** | `/string-compare/` | Auto-senses & formats unformatted SQL, JSON, and XML before diffing, Side-by-side & Unified views, inline token highlights, Changes-only collapsing, and Prev/Next jump navigation |
 
 ## Privacy Guarantees
 
