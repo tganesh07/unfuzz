@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CompareWorkbench } from "@/components/CompareWorkbench";
 import { ToolIcon } from "@/components/Icons";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { buildCanonicalUrl, SITE_CONFIG } from "@/config/site";
@@ -102,7 +103,11 @@ export default async function ToolPage({ params }: ToolPageProps) {
           </span>
         </div>
 
-        <ToolWorkbench slug={tool.slug} />
+        {tool.slug === "string-compare" ? (
+          <CompareWorkbench />
+        ) : (
+          <ToolWorkbench slug={tool.slug} />
+        )}
 
         <div className="tool-details-grid">
           <section className="detail-card" aria-labelledby="capabilities-heading">

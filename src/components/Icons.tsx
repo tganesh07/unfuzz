@@ -64,6 +64,16 @@ export function UrlIcon(props: IconProps) {
   );
 }
 
+export function CompareIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <rect x="3" y="4" width="7" height="16" rx="1.5" />
+      <rect x="14" y="4" width="7" height="16" rx="1.5" />
+      <path d="M5.5 9h2M5.5 13h2M16.5 9h2M17.5 8v2M16.5 13h2" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -74,6 +84,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <XmlIcon {...props} />;
     case "url-encoder":
       return <UrlIcon {...props} />;
+    case "string-compare":
+      return <CompareIcon {...props} />;
   }
 }
 
@@ -191,6 +203,22 @@ export function ArrowRightIcon(props: IconProps) {
     <svg {...baseProps} width={15} height={15} {...props}>
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
+
+export function ChevronUpIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={14} height={14} {...props}>
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={14} height={14} {...props}>
+      <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }

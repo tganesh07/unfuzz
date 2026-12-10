@@ -2,7 +2,8 @@ export type ToolSlug =
   | "sql-formatter"
   | "json-formatter"
   | "xml-formatter"
-  | "url-encoder";
+  | "url-encoder"
+  | "string-compare";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -52,11 +53,26 @@ export interface UrlEncoderOptions {
   spaceAsPlus: boolean;
 }
 
+export type CompareFormatMode = "auto" | "sql" | "json" | "xml" | "text";
+export type DetectedCompareFormat = "sql" | "json" | "xml" | "text";
+export type CompareViewMode = "split" | "unified";
+
+export interface CompareOptions {
+  formatMode: CompareFormatMode;
+  autoFormat: boolean;
+  ignoreWhitespace: boolean;
+  ignoreCase: boolean;
+  sortJsonKeys: boolean;
+  changesOnly: boolean;
+  viewMode: CompareViewMode;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
   "xml-formatter": XmlFormatterOptions;
   "url-encoder": UrlEncoderOptions;
+  "string-compare": CompareOptions;
 };
 
 export interface FormatError {

@@ -1,3 +1,8 @@
+import {
+  DEFAULT_COMPARE_OPTIONS,
+  DEFAULT_COMPARE_SAMPLE,
+  runComparePreview,
+} from "./compare";
 import { DEFAULT_JSON_OPTIONS, formatJson, JSON_SAMPLE_INPUT } from "./json";
 import { DEFAULT_SQL_OPTIONS, formatSql, SQL_SAMPLE_INPUT } from "./sql";
 import type { AnyToolDefinition, ToolDefinition, ToolSlug } from "./types";
@@ -133,6 +138,42 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: transformUrl,
   },
+  "string-compare": {
+    slug: "string-compare",
+    name: "String & Code Compare",
+    shortName: "Compare",
+    badge: "Auto-Format Diff",
+    tagline:
+      "Compare long SQL queries, JSON, XML, or plain text with auto-formatting and inline highlights.",
+    description:
+      "Auto-sense SQL, JSON, or XML, format unformatted payloads automatically, and inspect side-by-side or unified diffs with inline change highlights.",
+    seoTitle:
+      "String & Code Compare — Auto-Format Diff for SQL, JSON & XML",
+    seoDescription:
+      "Compare long SQL queries, JSON payloads, XML documents, and plain text 100% locally in your browser with automatic formatting and inline diff highlighting.",
+    keywords: [
+      "string compare",
+      "diff checker",
+      "sql diff",
+      "json diff",
+      "xml diff",
+      "auto format diff",
+      "client-side diff tool",
+    ],
+    language: "plain",
+    inputLabel: "Original (Left)",
+    outputLabel: "Modified (Right)",
+    inputPlaceholder:
+      "Paste original SQL, JSON, XML, or plain text to compare...",
+    sampleInput: DEFAULT_COMPARE_SAMPLE.left,
+    defaultOptions: DEFAULT_COMPARE_OPTIONS,
+    features: [
+      "Auto-senses & formats unformatted SQL, JSON & XML before diffing",
+      "Side-by-side & Unified views with inline word/token highlights",
+      "Changes-only folding & Prev/Next jump navigation for long payloads",
+    ],
+    run: runComparePreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -140,6 +181,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["json-formatter"],
   TOOL_REGISTRY["xml-formatter"],
   TOOL_REGISTRY["url-encoder"],
+  TOOL_REGISTRY["string-compare"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

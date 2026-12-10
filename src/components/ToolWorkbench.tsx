@@ -42,7 +42,7 @@ const INDENT_CHOICES: ReadonlyArray<{ value: IndentOption; label: string }> = [
 ];
 
 interface ToolWorkbenchProps {
-  slug: ToolSlug;
+  slug: Exclude<ToolSlug, "string-compare">;
 }
 
 export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
