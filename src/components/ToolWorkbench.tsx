@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { getFormatDebounceMs } from "@/tools/debounce";
 import { formatJson, DEFAULT_JSON_OPTIONS } from "@/tools/json";
 import { formatBytes, measureText } from "@/tools/metrics";
 import { TOOL_REGISTRY } from "@/tools/registry";
@@ -83,18 +85,24 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
     }, 3200);
   }, []);
 
+  // Debounce only the input text. Option changes (dialect, indent, mode)
+  // still reformat immediately against the last settled payload.
+  const formatDelayMs = getFormatDebounceMs(input.length);
+  const formatInput = useDebouncedValue(input, formatDelayMs);
+  const isFormatPending = input !== formatInput;
+
   const result = useMemo<FormatResult>(() => {
     switch (slug) {
       case "sql-formatter":
-        return formatSql(input, sqlOptions);
+        return formatSql(formatInput, sqlOptions);
       case "json-formatter":
-        return formatJson(input, jsonOptions);
+        return formatJson(formatInput, jsonOptions);
       case "xml-formatter":
-        return formatXml(input, xmlOptions);
+        return formatXml(formatInput, xmlOptions);
       case "url-encoder":
-        return transformUrl(input, urlOptions);
+        return transformUrl(formatInput, urlOptions);
     }
-  }, [slug, input, sqlOptions, jsonOptions, xmlOptions, urlOptions]);
+  }, [slug, formatInput, sqlOptions, jsonOptions, xmlOptions, urlOptions]);
 
   const output = result.ok ? result.output : "";
   const inputMetrics = useMemo(() => measureText(input), [input]);
@@ -157,15 +165,19 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
     }
   }, [output, showNotice]);
 
-  const statusState = !result.ok
-    ? "error"
-    : input.length === 0
-      ? "idle"
-      : "ok";
+  const statusState = isFormatPending
+    ? "pending"
+    : !result.ok
+      ? "error"
+      : input.length === 0
+        ? "idle"
+        : "ok";
 
-  const statusText = !result.ok
-    ? "Invalid Input"
-    : (result.statusLabel ?? "Ready");
+  const statusText = isFormatPending
+    ? "Updating…"
+    : !result.ok
+      ? "Invalid Input"
+      : (result.statusLabel ?? "Ready");
 
   const indentDisabled =
     (slug === "json-formatter" && jsonOptions.mode === "minify") ||

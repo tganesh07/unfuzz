@@ -1014,6 +1014,25 @@ kbd {
   color: var(--status-error);
 }
 
+.status-pill[data-state="pending"] .status-dot {
+  background-color: var(--status-warn);
+  animation: status-pulse 1s ease-in-out infinite;
+}
+
+.status-pill[data-state="pending"] {
+  color: var(--status-warn);
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
 .footer-metrics-row {
   display: flex;
   flex-wrap: wrap;
