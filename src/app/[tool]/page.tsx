@@ -87,20 +87,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
       <div className="container">
         <div className="tool-header">
-          <div>
-            <nav className="tool-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Byte Beauty</Link>
-              <span aria-hidden="true">/</span>
-              <span>{tool.name}</span>
-            </nav>
-            <h1 className="tool-title">{tool.name}</h1>
-            <p className="tool-description">{tool.description}</p>
-          </div>
-
-          <span className="tool-local-pill">
-            <span className="privacy-dot" aria-hidden="true" />
-            <span>Runs locally · Zero payload storage</span>
-          </span>
+          <h1 className="tool-title">{tool.name}</h1>
         </div>
 
         {tool.slug === "string-compare" ? (
