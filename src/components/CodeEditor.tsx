@@ -243,6 +243,7 @@ export function CodeEditor({
       readOnly={readOnly}
       placeholder={placeholder}
       height="100%"
+      maxHeight="100%"
       basicSetup={{
         lineNumbers: true,
         foldGutter: true,
