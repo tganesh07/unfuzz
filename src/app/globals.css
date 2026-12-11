@@ -214,6 +214,7 @@ kbd {
   display: flex;
   align-items: center;
   gap: 4px;
+  padding: 3px 2px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -226,9 +227,9 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -575,58 +576,23 @@ kbd {
 
 /* Tool Page & Workbench */
 .tool-page {
-  padding: 22px 0 48px;
+  padding: 14px 0 40px;
 }
 
 .tool-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.tool-breadcrumb {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.tool-breadcrumb a:hover {
-  color: var(--accent);
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .tool-title {
   margin: 0;
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
-}
-
-.tool-description {
-  margin: 6px 0 0;
-  font-size: 0.925rem;
-  color: var(--text-secondary);
-  max-width: 720px;
-}
-
-.tool-local-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
 }
 
 /* Workbench Shell */
