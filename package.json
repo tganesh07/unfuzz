@@ -1,5 +1,5 @@
 {
-  "name": "byte-beauty",
+  "name": "unfuzz",
   "version": "1.0.0",
   "private": true,
   "description": "Privacy-first, 100% client-side developer formatting and encoding workbench for SQL, JSON, XML, and URLs.",

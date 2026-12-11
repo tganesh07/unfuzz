@@ -25,7 +25,7 @@ describe("transformUrl", () => {
   });
 
   it("encodes and decodes URI components vs full URIs", () => {
-    const input = "https://bytebeauty.dev/search?q=a & b&x=1+2";
+    const input = "https://unfuzz.app/search?q=a & b&x=1+2";
 
     const compEncoded = transformUrl(input, {
       mode: "encode",
@@ -33,7 +33,7 @@ describe("transformUrl", () => {
       spaceAsPlus: false,
     });
     expect(compEncoded.ok && compEncoded.output).toBe(
-      "https%3A%2F%2Fbytebeauty.dev%2Fsearch%3Fq%3Da%20%26%20b%26x%3D1%2B2",
+      "https%3A%2F%2Funfuzz.app%2Fsearch%3Fq%3Da%20%26%20b%26x%3D1%2B2",
     );
 
     const fullEncoded = transformUrl(input, {
@@ -42,7 +42,7 @@ describe("transformUrl", () => {
       spaceAsPlus: false,
     });
     expect(fullEncoded.ok && fullEncoded.output).toBe(
-      "https://bytebeauty.dev/search?q=a%20&%20b&x=1+2",
+      "https://unfuzz.app/search?q=a%20&%20b&x=1+2",
     );
 
     if (compEncoded.ok) {
@@ -65,14 +65,14 @@ describe("transformUrl", () => {
   });
 
   it("supports Space as '+' form-style encoding and decoding", () => {
-    const text = "hello world + byte beauty";
+    const text = "hello world + unfuzz";
 
     const encoded = transformUrl(text, {
       mode: "encode",
       scope: "component",
       spaceAsPlus: true,
     });
-    expect(encoded.ok && encoded.output).toBe("hello+world+%2B+byte+beauty");
+    expect(encoded.ok && encoded.output).toBe("hello+world+%2B+unfuzz");
 
     if (encoded.ok) {
       const decoded = transformUrl(encoded.output, {

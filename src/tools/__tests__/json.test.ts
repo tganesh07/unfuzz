@@ -46,7 +46,7 @@ describe("formatJson", () => {
 
   it("minifies JSON cleanly", () => {
     const result = formatJson(
-      `{\n  "name": "Byte Beauty",\n  "flags": [true, false, null]\n}`,
+      `{\n  "name": "Unfuzz",\n  "flags": [true, false, null]\n}`,
       {
         mode: "minify",
         indent: "4",
@@ -56,7 +56,7 @@ describe("formatJson", () => {
 
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.output).toBe('{"name":"Byte Beauty","flags":[true,false,null]}');
+      expect(result.output).toBe('{"name":"Unfuzz","flags":[true,false,null]}');
     }
   });
 

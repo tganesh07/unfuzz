@@ -10,7 +10,7 @@ export const DEFAULT_JSON_OPTIONS: JsonFormatterOptions = {
   sortKeys: false,
 };
 
-export const JSON_SAMPLE_INPUT = `{"service":"byte-beauty","version":"1.0.0","privacy":{"clientSideOnly":true,"telemetry":false,"storage":"none"},"tools":[{"slug":"sql-formatter","dialects":["postgresql","mysql","bigquery"]},{"slug":"json-formatter","features":["prettify","minify","sort-keys"]}],"meta":{"updated":"2026-12-08T00:00:00Z","region":"edge"}}`;
+export const JSON_SAMPLE_INPUT = `{"service":"unfuzz","version":"1.0.0","privacy":{"clientSideOnly":true,"telemetry":false,"storage":"none"},"tools":[{"slug":"sql-formatter","dialects":["postgresql","mysql","bigquery"]},{"slug":"json-formatter","features":["prettify","minify","sort-keys"]}],"meta":{"updated":"2026-12-08T00:00:00Z","region":"edge"}}`;
 
 function resolveIndent(indent: IndentOption): string {
   if (indent === "tab") {

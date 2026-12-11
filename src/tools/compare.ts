@@ -47,14 +47,14 @@ export const COMPARE_SAMPLES: ReadonlyArray<CompareSamplePair> = [
   {
     id: "json",
     label: "JSON",
-    left: `{"version":"1.0.0","service":"byte-beauty","privacy":{"storage":"none","telemetry":false,"clientSideOnly":true},"limits":{"maxPayloadMb":10,"timeoutMs":5000},"features":["sql","json","xml","url"]}`,
-    right: `{"service":"byte-beauty","version":"1.1.0","features":["sql","json","xml","url","compare"],"limits":{"maxPayloadMb":25,"timeoutMs":5000},"privacy":{"clientSideOnly":true,"telemetry":false,"storage":"none"}}`,
+    left: `{"version":"1.0.0","service":"unfuzz","privacy":{"storage":"none","telemetry":false,"clientSideOnly":true},"limits":{"maxPayloadMb":10,"timeoutMs":5000},"features":["sql","json","xml","url"]}`,
+    right: `{"service":"unfuzz","version":"1.1.0","features":["sql","json","xml","url","compare"],"limits":{"maxPayloadMb":25,"timeoutMs":5000},"privacy":{"clientSideOnly":true,"telemetry":false,"storage":"none"}}`,
   },
   {
     id: "xml",
     label: "XML",
-    left: `<?xml version="1.0" encoding="UTF-8"?><catalog env="staging"><service id="bb-01"><name>Byte Beauty</name><timeout unit="ms">5000</timeout><tools><tool slug="sql-formatter" enabled="true"/><tool slug="json-formatter" enabled="true"/></tools></service></catalog>`,
-    right: `<?xml version="1.0" encoding="UTF-8"?><catalog env="production"><service id="bb-01"><name>Byte Beauty</name><timeout unit="ms">3000</timeout><tools><tool slug="sql-formatter" enabled="true"/><tool slug="json-formatter" enabled="true"/><tool slug="string-compare" enabled="true"/></tools></service></catalog>`,
+    left: `<?xml version="1.0" encoding="UTF-8"?><catalog env="staging"><service id="uf-01"><name>Unfuzz</name><timeout unit="ms">5000</timeout><tools><tool slug="sql-formatter" enabled="true"/><tool slug="json-formatter" enabled="true"/></tools></service></catalog>`,
+    right: `<?xml version="1.0" encoding="UTF-8"?><catalog env="production"><service id="uf-01"><name>Unfuzz</name><timeout unit="ms">3000</timeout><tools><tool slug="sql-formatter" enabled="true"/><tool slug="json-formatter" enabled="true"/><tool slug="string-compare" enabled="true"/></tools></service></catalog>`,
   },
 ];
 

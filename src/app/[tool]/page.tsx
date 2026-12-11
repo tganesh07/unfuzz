@@ -111,7 +111,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
           </section>
 
           <section className="detail-card" aria-labelledby="more-tools-heading">
-            <h2 id="more-tools-heading">More Byte Beauty Tools</h2>
+            <h2 id="more-tools-heading">More Unfuzz Tools</h2>
             <div className="sibling-tools">
               {siblingTools.map((sibling) => (
                 <Link

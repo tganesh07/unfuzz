@@ -12,7 +12,7 @@ export const DEFAULT_XML_OPTIONS: XmlFormatterOptions = {
   inlineText: true,
 };
 
-export const XML_SAMPLE_INPUT = `<?xml version="1.0" encoding="UTF-8"?><catalog env="production"><service id="bb-01"><name>Byte Beauty</name><privacy clientSide="true">Zero backend processing</privacy><tools><tool slug="sql-formatter" status="active"/><tool slug="xml-formatter" status="active"/></tools><!-- Comments and CDATA are preserved --><notes><![CDATA[Keep <raw> payloads & symbols local.]]></notes></service></catalog>`;
+export const XML_SAMPLE_INPUT = `<?xml version="1.0" encoding="UTF-8"?><catalog env="production"><service id="uf-01"><name>Unfuzz</name><privacy clientSide="true">Zero backend processing</privacy><tools><tool slug="sql-formatter" status="active"/><tool slug="xml-formatter" status="active"/></tools><!-- Comments and CDATA are preserved --><notes><![CDATA[Keep <raw> payloads & symbols local.]]></notes></service></catalog>`;
 
 function resolveIndent(indent: IndentOption): string {
   if (indent === "tab") {

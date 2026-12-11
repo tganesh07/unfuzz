@@ -11,7 +11,7 @@ import { buildCanonicalUrl, SITE_CONFIG } from "@/config/site";
 import { TOOLS } from "@/tools/registry";
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} — Client-Side SQL, JSON, XML & URL Developer Tools`,
+  title: `${SITE_CONFIG.name} — Client-Side SQL, JSON, XML, URL & Diff Developer Tools`,
   description: SITE_CONFIG.description,
   alternates: {
     canonical: buildCanonicalUrl("/"),
@@ -44,9 +44,9 @@ export default function HomePage() {
             <span className="hero-title-accent">kept strictly local.</span>
           </h1>
           <p className="hero-subtitle">
-            Byte Beauty is a focused browser workbench for SQL, JSON, XML, and
-            URLs. Every keystroke is parsed, validated, and formatted inside
-            your tab—your payloads never leave your machine.
+            Unfuzz is a focused browser workbench for SQL, JSON, XML, URLs, and
+            auto-formatted code diffs. Every keystroke is parsed, validated, and
+            formatted inside your tab—your payloads never leave your machine.
           </p>
         </div>
       </section>

@@ -12,12 +12,12 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="container site-header-inner">
-        <Link href="/" className="brand-link" aria-label="Byte Beauty Home">
+        <Link href="/" className="brand-link" aria-label="Unfuzz Home">
           <span className="brand-mark">
             <BrandLogoIcon />
           </span>
           <span className="brand-name">
-            <span>Byte Beauty</span>
+            <span>Unfuzz</span>
             <span className="brand-version">v1</span>
           </span>
         </Link>
