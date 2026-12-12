@@ -7,7 +7,7 @@ export const DEFAULT_URL_OPTIONS: UrlEncoderOptions = {
 };
 
 export const URL_SAMPLE_INPUT =
-  "https://bytebeauty.dev/search?q=sql & json formatter&tag=client-side + private&note=100% local";
+  "https://unfuzz.app/search?q=sql & json formatter&tag=client-side + private&note=100% local";
 
 export function transformUrl(
   input: string,

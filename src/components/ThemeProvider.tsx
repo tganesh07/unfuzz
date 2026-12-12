@@ -10,8 +10,8 @@ import {
 
 export type Theme = "dark" | "light";
 
-const THEME_STORAGE_KEY = "byte-beauty-theme";
-const THEME_EVENT = "byte-beauty-theme-change";
+const THEME_STORAGE_KEY = "unfuzz-theme";
+const THEME_EVENT = "unfuzz-theme-change";
 
 interface ThemeContextValue {
   theme: Theme;

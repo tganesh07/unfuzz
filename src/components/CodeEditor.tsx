@@ -33,32 +33,32 @@ interface CodeEditorProps {
 const darkEditorTheme = EditorView.theme(
   {
     "&": {
-      backgroundColor: "#0f1419",
-      color: "#e6edf3",
+      backgroundColor: "#101114",
+      color: "#f2eeeb",
     },
     ".cm-content": {
-      caretColor: "#2dd4bf",
+      caretColor: "#e4a298",
       padding: "12px 0",
     },
     ".cm-cursor, .cm-dropCursor": {
-      borderLeftColor: "#2dd4bf",
+      borderLeftColor: "#e4a298",
       borderLeftWidth: "2px",
     },
     "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
       {
-        backgroundColor: "rgba(45, 212, 191, 0.22)",
+        backgroundColor: "rgba(228, 162, 152, 0.24)",
       },
     ".cm-activeLine": {
-      backgroundColor: "rgba(148, 163, 184, 0.06)",
+      backgroundColor: "rgba(242, 238, 235, 0.04)",
     },
     ".cm-activeLineGutter": {
-      backgroundColor: "rgba(45, 212, 191, 0.08)",
-      color: "#2dd4bf",
+      backgroundColor: "rgba(228, 162, 152, 0.1)",
+      color: "#e4a298",
     },
     ".cm-gutters": {
-      backgroundColor: "#131920",
-      color: "#5f7080",
-      borderRight: "1px solid #222c36",
+      backgroundColor: "#15161a",
+      color: "#6b6765",
+      borderRight: "1px solid #272930",
     },
     ".cm-lineNumbers .cm-gutterElement": {
       padding: "0 10px 0 12px",
@@ -66,69 +66,69 @@ const darkEditorTheme = EditorView.theme(
     },
     ".cm-foldGutter .cm-gutterElement": {
       padding: "0 5px",
-      color: "#6b7c8d",
+      color: "#767270",
     },
     ".cm-foldPlaceholder": {
-      backgroundColor: "#1b242d",
-      border: "1px solid #324150",
-      color: "#9aaab8",
+      backgroundColor: "#22242a",
+      border: "1px solid #3d4049",
+      color: "#a7a2a0",
       borderRadius: "4px",
       padding: "0 5px",
     },
     ".cm-matchingBracket, .cm-nonmatchingBracket": {
-      backgroundColor: "rgba(45, 212, 191, 0.2)",
-      outline: "1px solid rgba(45, 212, 191, 0.45)",
+      backgroundColor: "rgba(228, 162, 152, 0.22)",
+      outline: "1px solid rgba(228, 162, 152, 0.45)",
       borderRadius: "2px",
     },
     ".cm-placeholder": {
-      color: "#5c6d7d",
+      color: "#6b6765",
     },
   },
   { dark: true },
 );
 
 const darkHighlightStyle = HighlightStyle.define([
-  { tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword], color: "#2dd4bf", fontWeight: "600" },
-  { tag: [tags.tagName, tags.angleBracket], color: "#2dd4bf" },
-  { tag: [tags.propertyName, tags.attributeName], color: "#7dd3fc" },
-  { tag: [tags.string, tags.attributeValue, tags.special(tags.string)], color: "#86efac" },
-  { tag: [tags.number, tags.bool, tags.null, tags.atom], color: "#fbbf24" },
-  { tag: [tags.comment, tags.meta, tags.processingInstruction], color: "#6b7c8d", fontStyle: "italic" },
-  { tag: [tags.operator, tags.punctuation, tags.separator, tags.bracket], color: "#94a3b8" },
-  { tag: [tags.variableName, tags.function(tags.variableName)], color: "#e2e8f0" },
-  { tag: [tags.typeName, tags.className], color: "#5eead4" },
-  { tag: tags.invalid, color: "#f87171", textDecoration: "underline wavy" },
+  { tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword], color: "#e6a399", fontWeight: "600" },
+  { tag: [tags.tagName, tags.angleBracket], color: "#e6a399" },
+  { tag: [tags.propertyName, tags.attributeName], color: "#dec094" },
+  { tag: [tags.string, tags.attributeValue, tags.special(tags.string)], color: "#94d1b4" },
+  { tag: [tags.number, tags.bool, tags.null, tags.atom], color: "#f0c27f" },
+  { tag: [tags.comment, tags.meta, tags.processingInstruction], color: "#767270", fontStyle: "italic" },
+  { tag: [tags.operator, tags.punctuation, tags.separator, tags.bracket], color: "#a7a2a0" },
+  { tag: [tags.variableName, tags.function(tags.variableName)], color: "#f2eeeb" },
+  { tag: [tags.typeName, tags.className], color: "#f0b9b0" },
+  { tag: tags.invalid, color: "#f28482", textDecoration: "underline wavy" },
 ]);
 
 const lightEditorTheme = EditorView.theme(
   {
     "&": {
-      backgroundColor: "#fcfdfd",
-      color: "#111921",
+      backgroundColor: "#fdfcfc",
+      color: "#1c1d20",
     },
     ".cm-content": {
-      caretColor: "#0d9488",
+      caretColor: "#b56459",
       padding: "12px 0",
     },
     ".cm-cursor, .cm-dropCursor": {
-      borderLeftColor: "#0d9488",
+      borderLeftColor: "#b56459",
       borderLeftWidth: "2px",
     },
     "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
       {
-        backgroundColor: "rgba(13, 148, 136, 0.18)",
+        backgroundColor: "rgba(181, 100, 89, 0.18)",
       },
     ".cm-activeLine": {
-      backgroundColor: "rgba(15, 23, 42, 0.035)",
+      backgroundColor: "rgba(28, 29, 32, 0.03)",
     },
     ".cm-activeLineGutter": {
-      backgroundColor: "rgba(13, 148, 136, 0.1)",
-      color: "#0f766e",
+      backgroundColor: "rgba(181, 100, 89, 0.1)",
+      color: "#9a5046",
     },
     ".cm-gutters": {
-      backgroundColor: "#f4f7f9",
-      color: "#7b8c9b",
-      borderRight: "1px solid #d9e3ea",
+      backgroundColor: "#f5f3f1",
+      color: "#8e8884",
+      borderRight: "1px solid #e2dedb",
     },
     ".cm-lineNumbers .cm-gutterElement": {
       padding: "0 10px 0 12px",
@@ -136,38 +136,38 @@ const lightEditorTheme = EditorView.theme(
     },
     ".cm-foldGutter .cm-gutterElement": {
       padding: "0 5px",
-      color: "#6b7c8d",
+      color: "#847f7c",
     },
     ".cm-foldPlaceholder": {
-      backgroundColor: "#e8eff3",
-      border: "1px solid #c3d1db",
-      color: "#465766",
+      backgroundColor: "#f0eeec",
+      border: "1px solid #c9c3be",
+      color: "#5c5856",
       borderRadius: "4px",
       padding: "0 5px",
     },
     ".cm-matchingBracket, .cm-nonmatchingBracket": {
-      backgroundColor: "rgba(13, 148, 136, 0.18)",
-      outline: "1px solid rgba(13, 148, 136, 0.42)",
+      backgroundColor: "rgba(181, 100, 89, 0.18)",
+      outline: "1px solid rgba(181, 100, 89, 0.42)",
       borderRadius: "2px",
     },
     ".cm-placeholder": {
-      color: "#8092a1",
+      color: "#96908c",
     },
   },
   { dark: false },
 );
 
 const lightHighlightStyle = HighlightStyle.define([
-  { tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword], color: "#0f766e", fontWeight: "600" },
-  { tag: [tags.tagName, tags.angleBracket], color: "#0f766e" },
-  { tag: [tags.propertyName, tags.attributeName], color: "#0369a1" },
-  { tag: [tags.string, tags.attributeValue, tags.special(tags.string)], color: "#15803d" },
-  { tag: [tags.number, tags.bool, tags.null, tags.atom], color: "#b45309" },
-  { tag: [tags.comment, tags.meta, tags.processingInstruction], color: "#64748b", fontStyle: "italic" },
-  { tag: [tags.operator, tags.punctuation, tags.separator, tags.bracket], color: "#475569" },
-  { tag: [tags.variableName, tags.function(tags.variableName)], color: "#1e293b" },
-  { tag: [tags.typeName, tags.className], color: "#0d9488" },
-  { tag: tags.invalid, color: "#dc2626", textDecoration: "underline wavy" },
+  { tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword], color: "#8f3f35", fontWeight: "600" },
+  { tag: [tags.tagName, tags.angleBracket], color: "#8f3f35" },
+  { tag: [tags.propertyName, tags.attributeName], color: "#7a5620" },
+  { tag: [tags.string, tags.attributeValue, tags.special(tags.string)], color: "#1f6e4b" },
+  { tag: [tags.number, tags.bool, tags.null, tags.atom], color: "#a14908" },
+  { tag: [tags.comment, tags.meta, tags.processingInstruction], color: "#6c6764", fontStyle: "italic" },
+  { tag: [tags.operator, tags.punctuation, tags.separator, tags.bracket], color: "#464240" },
+  { tag: [tags.variableName, tags.function(tags.variableName)], color: "#18191c" },
+  { tag: [tags.typeName, tags.className], color: "#9c463b" },
+  { tag: tags.invalid, color: "#b8322f", textDecoration: "underline wavy" },
 ]);
 
 const DARK_THEME_EXT: Extension = [

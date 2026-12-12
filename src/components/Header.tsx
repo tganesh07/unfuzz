@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TOOLS } from "@/tools/registry";
-import { BrandLogoIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
@@ -12,14 +12,26 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="container site-header-inner">
-        <Link href="/" className="brand-link" aria-label="Byte Beauty Home">
-          <span className="brand-mark">
-            <BrandLogoIcon />
+        <Link href="/" className="brand-link" aria-label="Unfuzz Home">
+          <span className="brand-logo-wrap" aria-hidden="true">
+            <Image
+              src="/brand/unfuzz-mark-dark.png"
+              alt=""
+              width={30}
+              height={30}
+              priority
+              className="brand-logo-img brand-logo-dark"
+            />
+            <Image
+              src="/brand/unfuzz-mark-light.png"
+              alt=""
+              width={30}
+              height={30}
+              priority
+              className="brand-logo-img brand-logo-light"
+            />
           </span>
-          <span className="brand-name">
-            <span>Byte Beauty</span>
-            <span className="brand-version">v1</span>
-          </span>
+          <span className="brand-wordmark">UNFUZZ</span>
         </Link>
 
         <nav className="header-nav" aria-label="Developer tools">

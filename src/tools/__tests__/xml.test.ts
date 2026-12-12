@@ -16,7 +16,7 @@ describe("formatXml", () => {
   });
 
   it("prettifies XML with 2-space, 4-space, and tab indentation", () => {
-    const input = "<root><child><name>Byte Beauty</name></child></root>";
+    const input = "<root><child><name>Unfuzz</name></child></root>";
 
     const two = formatXml(input, {
       mode: "prettify",
@@ -40,7 +40,7 @@ describe("formatXml", () => {
   });
 
   it("toggles inline text content collapse cleanly", () => {
-    const input = "<root><title>Byte Beauty</title></root>";
+    const input = "<root><title>Unfuzz</title></root>";
 
     const inlineOn = formatXml(input, {
       mode: "prettify",
@@ -53,8 +53,8 @@ describe("formatXml", () => {
       inlineText: false,
     });
 
-    expect(inlineOn.ok && inlineOn.output).toContain("<title>Byte Beauty</title>");
-    expect(inlineOff.ok && inlineOff.output).toContain("<title>\n    Byte Beauty\n  </title>");
+    expect(inlineOn.ok && inlineOn.output).toContain("<title>Unfuzz</title>");
+    expect(inlineOff.ok && inlineOff.output).toContain("<title>\n    Unfuzz\n  </title>");
   });
 
   it("minifies XML while preserving attributes and elements", () => {
@@ -67,7 +67,7 @@ describe("formatXml", () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.output).not.toContain("\n");
-      expect(result.output).toContain("<name>Byte Beauty</name>");
+      expect(result.output).toContain("<name>Unfuzz</name>");
       expect(result.output).toContain("<![CDATA[Keep <raw> payloads & symbols local.]]>");
     }
   });

@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://bytebeauty.dev";
+const DEFAULT_SITE_URL = "https://unfuzz.app";
 
 function normalizeSiteUrl(rawUrl: string | undefined): string {
   const trimmed = rawUrl?.trim();
@@ -17,13 +17,13 @@ function normalizeSiteUrl(rawUrl: string | undefined): string {
 export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const SITE_CONFIG = {
-  name: "Byte Beauty",
-  packageName: "byte-beauty",
-  tagline: "Precision formatting & encoding in your browser.",
+  name: "Unfuzz",
+  packageName: "unfuzz",
+  tagline: "Precision formatting, encoding & diffing in your browser.",
   description:
-    "Fast, privacy-first developer utilities for SQL, JSON, XML, and URLs. 100% client-side execution with zero backend, zero tracking, and zero payload storage.",
+    "Fast, privacy-first developer utilities for SQL, JSON, XML, URLs, and code diffs. 100% client-side execution with zero backend, zero tracking, and zero payload storage.",
   url: SITE_URL,
-  author: "Byte Beauty",
+  author: "Unfuzz",
 } as const;
 
 export function buildCanonicalUrl(path = "/"): string {

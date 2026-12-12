@@ -38,7 +38,7 @@ describe("tool registry & utilities", () => {
   });
 
   it("builds normalized canonical URLs with trailing slashes", () => {
-    expect(SITE_CONFIG.packageName).toBe("byte-beauty");
+    expect(SITE_CONFIG.packageName).toBe("unfuzz");
     expect(buildCanonicalUrl("/")).toMatch(/\/$/);
     expect(buildCanonicalUrl("sql-formatter")).toMatch(/\/sql-formatter\/$/);
     expect(buildCanonicalUrl("/json-formatter/")).toMatch(/\/json-formatter\/$/);
