@@ -158,16 +158,16 @@ const lightEditorTheme = EditorView.theme(
 );
 
 const lightHighlightStyle = HighlightStyle.define([
-  { tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword], color: "#a85348", fontWeight: "600" },
-  { tag: [tags.tagName, tags.angleBracket], color: "#a85348" },
-  { tag: [tags.propertyName, tags.attributeName], color: "#8a6530" },
-  { tag: [tags.string, tags.attributeValue, tags.special(tags.string)], color: "#267d57" },
-  { tag: [tags.number, tags.bool, tags.null, tags.atom], color: "#b45309" },
-  { tag: [tags.comment, tags.meta, tags.processingInstruction], color: "#847f7c", fontStyle: "italic" },
-  { tag: [tags.operator, tags.punctuation, tags.separator, tags.bracket], color: "#5c5856" },
-  { tag: [tags.variableName, tags.function(tags.variableName)], color: "#1c1d20" },
-  { tag: [tags.typeName, tags.className], color: "#b56459" },
-  { tag: tags.invalid, color: "#c83e3b", textDecoration: "underline wavy" },
+  { tag: [tags.keyword, tags.controlKeyword, tags.definitionKeyword], color: "#8f3f35", fontWeight: "600" },
+  { tag: [tags.tagName, tags.angleBracket], color: "#8f3f35" },
+  { tag: [tags.propertyName, tags.attributeName], color: "#7a5620" },
+  { tag: [tags.string, tags.attributeValue, tags.special(tags.string)], color: "#1f6e4b" },
+  { tag: [tags.number, tags.bool, tags.null, tags.atom], color: "#a14908" },
+  { tag: [tags.comment, tags.meta, tags.processingInstruction], color: "#6c6764", fontStyle: "italic" },
+  { tag: [tags.operator, tags.punctuation, tags.separator, tags.bracket], color: "#464240" },
+  { tag: [tags.variableName, tags.function(tags.variableName)], color: "#18191c" },
+  { tag: [tags.typeName, tags.className], color: "#9c463b" },
+  { tag: tags.invalid, color: "#b8322f", textDecoration: "underline wavy" },
 ]);
 
 const DARK_THEME_EXT: Extension = [

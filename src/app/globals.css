@@ -54,36 +54,36 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-canvas: #f7f6f5;
+  --bg-canvas: #f6f5f4;
   --bg-surface: #ffffff;
-  --bg-elevated: #f0eeec;
-  --bg-hover: #e7e4e1;
+  --bg-elevated: #eeecea;
+  --bg-hover: #e5e2df;
   --bg-editor: #fdfcfc;
-  --bg-editor-gutter: #f5f3f1;
+  --bg-editor-gutter: #f4f2f0;
 
-  --border-subtle: #e2dedb;
-  --border-strong: #c9c3be;
+  --border-subtle: #dcd7d3;
+  --border-strong: #bfb8b3;
 
-  --text-primary: #1c1d20;
-  --text-secondary: #5c5856;
-  --text-muted: #847f7c;
+  --text-primary: #18191c;
+  --text-secondary: #464240;
+  --text-muted: #65605d;
 
-  --accent: #b56459;
-  --accent-hover: #9a5046;
-  --accent-strong: #b56459;
+  --accent: #8f3f35;
+  --accent-hover: #753129;
+  --accent-strong: #9c463b;
   --accent-fg: #ffffff;
-  --accent-soft: rgba(181, 100, 89, 0.1);
-  --accent-border: rgba(181, 100, 89, 0.32);
+  --accent-soft: rgba(156, 70, 59, 0.11);
+  --accent-border: rgba(156, 70, 59, 0.42);
 
-  --status-ok: #267d57;
-  --status-ok-soft: rgba(38, 125, 87, 0.1);
-  --status-error: #c83e3b;
-  --status-error-soft: rgba(200, 62, 59, 0.08);
-  --status-error-border: rgba(200, 62, 59, 0.28);
-  --status-warn: #b46918;
+  --status-ok: #1f6e4b;
+  --status-ok-soft: rgba(31, 110, 75, 0.11);
+  --status-error: #b8322f;
+  --status-error-soft: rgba(184, 50, 47, 0.09);
+  --status-error-border: rgba(184, 50, 47, 0.32);
+  --status-warn: #9c5812;
 
-  --shadow-sm: 0 1px 2px rgba(28, 29, 32, 0.06);
-  --shadow-md: 0 10px 28px rgba(28, 29, 32, 0.08);
+  --shadow-sm: 0 1px 2px rgba(24, 25, 28, 0.07);
+  --shadow-md: 0 10px 28px rgba(24, 25, 28, 0.09);
 }
 
 *,
@@ -317,15 +317,20 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--accent-border);
   background-color: var(--accent-soft);
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.01em;
+}
+
+[data-theme="light"] .hero-eyebrow {
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-title {
