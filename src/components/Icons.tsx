@@ -145,6 +145,15 @@ export function CronIcon(props: IconProps) {
   );
 }
 
+export function TextListIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <path d="M9 6h11M9 12h11M9 18h11" />
+      <path d="m4 6 1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -171,6 +180,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <ClockIcon {...props} />;
     case "cron-parser":
       return <CronIcon {...props} />;
+    case "text-tools":
+      return <TextListIcon {...props} />;
   }
 }
 
