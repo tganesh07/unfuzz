@@ -1364,6 +1364,190 @@ kbd {
   background-color: var(--accent-soft);
 }
 
+/* JWT Decoder Workbench */
+.jwt-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.jwt-status-valid {
+  background-color: var(--status-ok-soft);
+  color: var(--status-ok);
+}
+
+.jwt-status-expired {
+  background-color: var(--status-error-soft);
+  color: var(--status-error);
+}
+
+.jwt-status-not-yet-valid {
+  background-color: rgba(240, 194, 127, 0.14);
+  color: var(--status-warn);
+}
+
+.jwt-status-no-expiry {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.jwt-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.jwt-meta-warn {
+  border-color: rgba(240, 194, 127, 0.45);
+  background-color: rgba(240, 194, 127, 0.12);
+  color: var(--status-warn);
+}
+
+.jwt-input-section {
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-editor);
+}
+
+.jwt-token-textarea {
+  display: block;
+  width: 100%;
+  min-height: 78px;
+  max-height: 160px;
+  resize: vertical;
+  border: none;
+  padding: 12px 14px;
+  background-color: var(--bg-editor);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  line-height: 1.55;
+  word-break: break-all;
+}
+
+.jwt-token-textarea:focus {
+  outline: none;
+}
+
+.jwt-token-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.jwt-editor-host {
+  height: clamp(260px, 36vh, 420px);
+  max-height: clamp(260px, 36vh, 420px);
+}
+
+.jwt-inspector {
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.jwt-inspector-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.jwt-sig-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.jwt-claims-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+.jwt-claim-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.jwt-claim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jwt-claim-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.jwt-claim-rel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.jwt-tone-ok {
+  color: var(--status-ok);
+}
+
+.jwt-tone-error {
+  color: var(--status-error);
+}
+
+.jwt-tone-warn {
+  color: var(--status-warn);
+}
+
+.jwt-tone-neutral {
+  color: var(--text-muted);
+}
+
+.jwt-claim-value {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.jwt-claim-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.jwt-claims-empty {
+  padding: 16px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 /* Tool SEO / Details Footer below Workbench */
 .tool-details-grid {
   display: grid;
