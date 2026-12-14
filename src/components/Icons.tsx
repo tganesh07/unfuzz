@@ -96,6 +96,17 @@ export function Base64Icon(props: IconProps) {
   );
 }
 
+export function ConvertIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <path d="M4 7h12l-3-3" />
+      <path d="M20 17H8l3 3" />
+      <path d="M16 7l-3 3" />
+      <path d="M8 17l3-3" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -112,6 +123,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <JwtIcon {...props} />;
     case "base64":
       return <Base64Icon {...props} />;
+    case "json-converter":
+      return <ConvertIcon {...props} />;
   }
 }
 

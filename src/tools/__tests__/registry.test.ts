@@ -4,7 +4,7 @@ import { formatBytes, measureText } from "../metrics";
 import { getToolBySlug, isToolSlug, TOOL_SLUGS, TOOLS } from "../registry";
 
 describe("tool registry & utilities", () => {
-  it("registers all 7 tools with unique slugs and valid runners", () => {
+  it("registers all 8 tools with unique slugs and valid runners", () => {
     expect(TOOL_SLUGS).toEqual([
       "sql-formatter",
       "json-formatter",
@@ -13,8 +13,9 @@ describe("tool registry & utilities", () => {
       "string-compare",
       "jwt-decoder",
       "base64",
+      "json-converter",
     ]);
-    expect(TOOLS).toHaveLength(7);
+    expect(TOOLS).toHaveLength(8);
 
     for (const tool of TOOLS) {
       expect(isToolSlug(tool.slug)).toBe(true);
