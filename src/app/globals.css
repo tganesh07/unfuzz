@@ -859,6 +859,25 @@ kbd {
   font-size: 0.82rem;
 }
 
+.large-payload-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: rgba(240, 194, 127, 0.12);
+  border-bottom: 1px solid rgba(240, 194, 127, 0.34);
+  color: var(--status-warn);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+[data-theme="light"] .large-payload-banner {
+  background-color: rgba(156, 88, 18, 0.08);
+  border-bottom-color: rgba(156, 88, 18, 0.28);
+}
+
 /* Side-by-Side Editor Panes */
 .editor-split {
   display: grid;
@@ -1003,6 +1022,25 @@ kbd {
 
 .status-pill[data-state="error"] {
   color: var(--status-error);
+}
+
+.status-pill[data-state="pending"] .status-dot {
+  background-color: var(--status-warn);
+  animation: status-pulse 1s ease-in-out infinite;
+}
+
+.status-pill[data-state="pending"] {
+  color: var(--status-warn);
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .footer-metrics-row {
