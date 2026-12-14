@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { formatJson, DEFAULT_JSON_OPTIONS } from "@/tools/json";
 import { formatBytes, measureText } from "@/tools/metrics";
+import { getFormatDebounceMs, isLargePayload } from "@/tools/performance";
 import { TOOL_REGISTRY } from "@/tools/registry";
 import {
   DEFAULT_SQL_OPTIONS,
@@ -84,38 +86,55 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
     }, 3200);
   }, []);
 
-  const result = useMemo<FormatResult>(() => {
-    switch (slug) {
-      case "sql-formatter":
-        return formatSql(input, sqlOptions);
-      case "json-formatter":
-        return formatJson(input, jsonOptions);
-      case "xml-formatter":
-        return formatXml(input, xmlOptions);
-      case "url-encoder":
-        return transformUrl(input, urlOptions);
-    }
-  }, [slug, input, sqlOptions, jsonOptions, xmlOptions, urlOptions]);
+  const runTool = useCallback(
+    (source: string): FormatResult => {
+      switch (slug) {
+        case "sql-formatter":
+          return formatSql(source, sqlOptions);
+        case "json-formatter":
+          return formatJson(source, jsonOptions);
+        case "xml-formatter":
+          return formatXml(source, xmlOptions);
+        case "url-encoder":
+          return transformUrl(source, urlOptions);
+      }
+    },
+    [slug, sqlOptions, jsonOptions, xmlOptions, urlOptions],
+  );
+
+  const manualMode = isLargePayload(input.length);
+  const debounceMs = getFormatDebounceMs(input.length);
+  const {
+    debouncedValue: settledInput,
+    isPending,
+    flush,
+  } = useDebouncedValue(input, debounceMs, manualMode);
+
+  const result = useMemo<FormatResult>(
+    () => runTool(settledInput),
+    [runTool, settledInput],
+  );
 
   const effectiveSqlDialect = useMemo<SqlDialect | undefined>(() => {
     if (slug !== "sql-formatter") {
       return undefined;
     }
     return sqlOptions.dialect === "auto"
-      ? detectSqlDialect(input)
+      ? detectSqlDialect(settledInput)
       : sqlOptions.dialect;
-  }, [slug, sqlOptions.dialect, input]);
+  }, [slug, sqlOptions.dialect, settledInput]);
 
   const output = result.ok ? result.output : "";
-  const inputMetrics = useMemo(() => measureText(input), [input]);
+  const inputMetrics = useMemo(() => measureText(settledInput), [settledInput]);
   const outputMetrics = useMemo(() => measureText(output), [output]);
 
   const handleLoadSample = useCallback(() => {
     setInput(tool.sampleInput);
+    flush(tool.sampleInput);
     if (slug === "url-encoder") {
       setUrlOptions((prev) => ({ ...prev, mode: "encode" }));
     }
-  }, [slug, tool.sampleInput]);
+  }, [flush, slug, tool.sampleInput]);
 
   const handlePaste = useCallback(async () => {
     if (typeof navigator === "undefined" || !navigator.clipboard?.readText) {
@@ -132,29 +151,38 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
   }, [showNotice]);
 
   const handleSwap = useCallback(() => {
-    if (!output) {
+    const fresh = isPending ? runTool(input) : result;
+    const nextOutput = fresh.ok ? fresh.output : "";
+    if (!nextOutput) {
       return;
     }
-    setInput(output);
+    setInput(nextOutput);
+    flush(nextOutput);
     if (slug === "url-encoder") {
       setUrlOptions((prev) => ({
         ...prev,
         mode: prev.mode === "encode" ? "decode" : "encode",
       }));
     }
-  }, [output, slug]);
+  }, [flush, input, isPending, result, runTool, slug]);
 
   const handleClear = useCallback(() => {
     setInput("");
-  }, []);
+    flush("");
+  }, [flush]);
 
   const handleCopy = useCallback(async () => {
-    if (!output) {
+    const fresh = isPending ? runTool(input) : result;
+    if (isPending) {
+      flush();
+    }
+    const textToCopy = fresh.ok ? fresh.output : "";
+    if (!textToCopy) {
       return;
     }
 
     try {
-      await navigator.clipboard.writeText(output);
+      await navigator.clipboard.writeText(textToCopy);
       setCopied(true);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -165,17 +193,23 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
     } catch {
       showNotice("Unable to copy automatically. Select output text and press Cmd/Ctrl+C.");
     }
-  }, [output, showNotice]);
+  }, [flush, input, isPending, result, runTool, showNotice]);
 
-  const statusState = !result.ok
-    ? "error"
-    : input.length === 0
-      ? "idle"
-      : "ok";
+  const statusState = isPending
+    ? "pending"
+    : !result.ok
+      ? "error"
+      : input.length === 0
+        ? "idle"
+        : "ok";
 
-  const statusText = !result.ok
-    ? "Invalid Input"
-    : (result.statusLabel ?? "Ready");
+  const statusText = isPending
+    ? manualMode
+      ? "Paused · Click Format Now"
+      : "Updating…"
+    : !result.ok
+      ? "Invalid Input"
+      : (result.statusLabel ?? "Ready");
 
   const indentDisabled =
     (slug === "json-formatter" && jsonOptions.mode === "minify") ||
@@ -501,7 +535,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
             type="button"
             className="btn"
             onClick={handleSwap}
-            disabled={!output}
+            disabled={!output && !isPending}
             title={
               slug === "url-encoder"
                 ? "Move output to input and flip Encode/Decode"
@@ -527,7 +561,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
             type="button"
             className="btn btn-primary"
             onClick={handleCopy}
-            disabled={!output}
+            disabled={!output && !isPending}
             title="Copy output to clipboard"
           >
             {copied ? <CheckIcon /> : <CopyIcon />}
@@ -536,8 +570,25 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
         </div>
       </div>
 
+      {/* Large Payload Manual Guardrail Banner */}
+      {manualMode && isPending && (
+        <div className="large-payload-banner" role="status">
+          <span>
+            Large payload ({formatBytes(input.length)}+) — live auto-formatting
+            paused to keep editing responsive.
+          </span>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => flush()}
+          >
+            Format Now
+          </button>
+        </div>
+      )}
+
       {/* Inline Error Banner */}
-      {!result.ok && (
+      {!isPending && !result.ok && (
         <div className="error-banner" role="alert">
           <AlertIcon />
           <div className="error-banner-body">

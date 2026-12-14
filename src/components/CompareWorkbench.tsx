@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import {
   collapseSplitRows,
   collapseUnifiedRows,
@@ -15,6 +16,11 @@ import {
   type DisplayUnifiedItem,
 } from "@/tools/compare";
 import { formatBytes, measureText } from "@/tools/metrics";
+import {
+  getCompareDebounceMs,
+  isLargePayload,
+  shouldAutoCollapseDiff,
+} from "@/tools/performance";
 import { detectSqlDialect } from "@/tools/sql";
 import type {
   CompareFormatMode,
@@ -57,16 +63,33 @@ function renderSegments(
   );
 }
 
+interface CompareInputs {
+  left: string;
+  right: string;
+}
+
 export function CompareWorkbench() {
-  const [leftInput, setLeftInput] = useState<string>(DEFAULT_COMPARE_SAMPLE.left);
-  const [rightInput, setRightInput] = useState<string>(
-    DEFAULT_COMPARE_SAMPLE.right,
-  );
+  const [inputs, setInputs] = useState<CompareInputs>({
+    left: DEFAULT_COMPARE_SAMPLE.left,
+    right: DEFAULT_COMPARE_SAMPLE.right,
+  });
   const [options, setOptions] = useState<CompareOptions>(DEFAULT_COMPARE_OPTIONS);
+  const [userChangesOnly, setUserChangesOnly] = useState<boolean | null>(null);
   const [editorsCollapsed, setEditorsCollapsed] = useState(false);
   const [activeHunk, setActiveHunk] = useState<number>(0);
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const leftInput = inputs.left;
+  const rightInput = inputs.right;
+
+  const setLeftInput = useCallback((nextLeft: string) => {
+    setInputs((prev) => ({ ...prev, left: nextLeft }));
+  }, []);
+
+  const setRightInput = useCallback((nextRight: string) => {
+    setInputs((prev) => ({ ...prev, right: nextRight }));
+  }, []);
 
   const copyTimerRef = useRef<number | null>(null);
   const noticeTimerRef = useRef<number | null>(null);
@@ -93,9 +116,19 @@ export function CompareWorkbench() {
     }, 3200);
   }, []);
 
+  const totalChars = leftInput.length + rightInput.length;
+  const manualMode = isLargePayload(totalChars);
+  const debounceMs = getCompareDebounceMs(totalChars);
+  const {
+    debouncedValue: settledInputs,
+    isPending,
+    flush,
+  } = useDebouncedValue(inputs, debounceMs, manualMode);
+
   const compare = useMemo(
-    () => computeCompareResult(leftInput, rightInput, options),
-    [leftInput, rightInput, options],
+    () =>
+      computeCompareResult(settledInputs.left, settledInputs.right, options),
+    [settledInputs.left, settledInputs.right, options],
   );
 
   const editorLanguage: EditorLanguage =
@@ -104,13 +137,20 @@ export function CompareWorkbench() {
   const detectedSqlDialect = useMemo(
     () =>
       editorLanguage === "sql"
-        ? detectSqlDialect(leftInput || rightInput)
+        ? detectSqlDialect(settledInputs.left || settledInputs.right)
         : undefined,
-    [editorLanguage, leftInput, rightInput],
+    [editorLanguage, settledInputs.left, settledInputs.right],
   );
 
+  const effectiveChangesOnly = shouldAutoCollapseDiff(
+    compare.splitRows.length,
+    compare.stats.identical,
+    userChangesOnly,
+  );
+  const isAutoCollapsed = userChangesOnly === null && effectiveChangesOnly;
+
   const splitDisplayItems = useMemo<DisplaySplitItem[]>(() => {
-    if (options.changesOnly && !compare.stats.identical) {
+    if (effectiveChangesOnly) {
       return collapseSplitRows(compare.splitRows, 3);
     }
     return compare.splitRows.map((row, index) => ({
@@ -118,10 +158,10 @@ export function CompareWorkbench() {
       row,
       index,
     }));
-  }, [compare.splitRows, compare.stats.identical, options.changesOnly]);
+  }, [compare.splitRows, effectiveChangesOnly]);
 
   const unifiedDisplayItems = useMemo<DisplayUnifiedItem[]>(() => {
-    if (options.changesOnly && !compare.stats.identical) {
+    if (effectiveChangesOnly) {
       return collapseUnifiedRows(compare.unifiedRows, 3);
     }
     return compare.unifiedRows.map((row, index) => ({
@@ -129,17 +169,28 @@ export function CompareWorkbench() {
       row,
       index,
     }));
-  }, [compare.unifiedRows, compare.stats.identical, options.changesOnly]);
+  }, [compare.unifiedRows, effectiveChangesOnly]);
 
-  const leftMetrics = useMemo(() => measureText(leftInput), [leftInput]);
-  const rightMetrics = useMemo(() => measureText(rightInput), [rightInput]);
+  const leftMetrics = useMemo(
+    () => measureText(settledInputs.left),
+    [settledInputs.left],
+  );
+  const rightMetrics = useMemo(
+    () => measureText(settledInputs.right),
+    [settledInputs.right],
+  );
 
-  const handleLoadSample = useCallback((sample: CompareSamplePair) => {
-    setLeftInput(sample.left);
-    setRightInput(sample.right);
-    setOptions((prev) => ({ ...prev, formatMode: "auto", autoFormat: true }));
-    setActiveHunk(0);
-  }, []);
+  const handleLoadSample = useCallback(
+    (sample: CompareSamplePair) => {
+      const next = { left: sample.left, right: sample.right };
+      setInputs(next);
+      flush(next);
+      setOptions((prev) => ({ ...prev, formatMode: "auto", autoFormat: true }));
+      setUserChangesOnly(null);
+      setActiveHunk(0);
+    },
+    [flush],
+  );
 
   const handlePasteSide = useCallback(
     async (side: "left" | "right") => {
@@ -162,32 +213,45 @@ export function CompareWorkbench() {
         );
       }
     },
-    [showNotice],
+    [setLeftInput, setRightInput, showNotice],
   );
 
   const handleSwap = useCallback(() => {
-    setLeftInput(rightInput);
-    setRightInput(leftInput);
-  }, [leftInput, rightInput]);
+    const swapped = { left: rightInput, right: leftInput };
+    setInputs(swapped);
+    flush(swapped);
+  }, [flush, leftInput, rightInput]);
 
   const handleApplyFormatted = useCallback(() => {
-    setLeftInput(compare.leftFormatted);
-    setRightInput(compare.rightFormatted);
+    const fresh = isPending
+      ? computeCompareResult(leftInput, rightInput, options)
+      : compare;
+    const next = { left: fresh.leftFormatted, right: fresh.rightFormatted };
+    setInputs(next);
+    flush(next);
     showNotice("Applied formatted text to both editors.");
-  }, [compare.leftFormatted, compare.rightFormatted, showNotice]);
+  }, [compare, flush, isPending, leftInput, options, rightInput, showNotice]);
 
   const handleClear = useCallback(() => {
-    setLeftInput("");
-    setRightInput("");
+    const empty = { left: "", right: "" };
+    setInputs(empty);
+    flush(empty);
+    setUserChangesOnly(null);
     setActiveHunk(0);
-  }, []);
+  }, [flush]);
 
   const handleCopyDiff = useCallback(async () => {
-    if (!compare.unifiedPatch) {
+    const fresh = isPending
+      ? computeCompareResult(leftInput, rightInput, options)
+      : compare;
+    if (isPending) {
+      flush();
+    }
+    if (!fresh.unifiedPatch) {
       return;
     }
     try {
-      await navigator.clipboard.writeText(compare.unifiedPatch);
+      await navigator.clipboard.writeText(fresh.unifiedPatch);
       setCopied(true);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -198,7 +262,7 @@ export function CompareWorkbench() {
     } catch {
       showNotice("Unable to copy diff automatically.");
     }
-  }, [compare.unifiedPatch, showNotice]);
+  }, [compare, flush, isPending, leftInput, options, rightInput, showNotice]);
 
   const scrollToHunk = useCallback(
     (targetIndex: number) => {
@@ -417,7 +481,7 @@ export function CompareWorkbench() {
             type="button"
             className="btn btn-primary"
             onClick={handleCopyDiff}
-            disabled={!compare.unifiedPatch}
+            disabled={!compare.unifiedPatch && !isPending}
             title="Copy unified diff patch to clipboard"
           >
             {copied ? <CheckIcon /> : <CopyIcon />}
@@ -425,6 +489,23 @@ export function CompareWorkbench() {
           </button>
         </div>
       </div>
+
+      {/* Large Payload Manual Guardrail Banner */}
+      {manualMode && isPending && (
+        <div className="large-payload-banner" role="status">
+          <span>
+            Large comparison ({formatBytes(totalChars)}+) — live auto-diff
+            paused to keep editing smooth.
+          </span>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => flush()}
+          >
+            Compare Now
+          </button>
+        </div>
+      )}
 
       {/* Non-blocking format fallback warning */}
       {formatWarnings.length > 0 && (
@@ -589,21 +670,20 @@ export function CompareWorkbench() {
             type="button"
             className="toggle-chip"
             role="switch"
-            aria-checked={options.changesOnly}
-            data-checked={options.changesOnly}
+            aria-checked={effectiveChangesOnly}
+            data-checked={effectiveChangesOnly}
             disabled={compare.stats.identical}
-            onClick={() =>
-              setOptions((prev) => ({
-                ...prev,
-                changesOnly: !prev.changesOnly,
-              }))
+            onClick={() => setUserChangesOnly(!effectiveChangesOnly)}
+            title={
+              isAutoCollapsed
+                ? "Auto-enabled for diffs over 300 lines to keep scrolling smooth — click to show all lines"
+                : "Collapse large unchanged blocks and show only changed hunks with context"
             }
-            title="Collapse large unchanged blocks and show only changed hunks with context"
           >
             <span className="toggle-indicator" aria-hidden="true">
-              {options.changesOnly ? "✓" : ""}
+              {effectiveChangesOnly ? "✓" : ""}
             </span>
-            <span>Changes only</span>
+            <span>{isAutoCollapsed ? "Changes only (auto)" : "Changes only"}</span>
           </button>
 
           {compare.stats.hunks > 0 && (
@@ -675,12 +755,7 @@ export function CompareWorkbench() {
                         <button
                           type="button"
                           className="diff-expand-btn"
-                          onClick={() =>
-                            setOptions((prev) => ({
-                              ...prev,
-                              changesOnly: false,
-                            }))
-                          }
+                          onClick={() => setUserChangesOnly(false)}
                         >
                           ⋯ {item.count} unchanged{" "}
                           {item.count === 1 ? "line" : "lines"} hidden — click
@@ -766,12 +841,7 @@ export function CompareWorkbench() {
                         <button
                           type="button"
                           className="diff-expand-btn"
-                          onClick={() =>
-                            setOptions((prev) => ({
-                              ...prev,
-                              changesOnly: false,
-                            }))
-                          }
+                          onClick={() => setUserChangesOnly(false)}
                         >
                           ⋯ {item.count} unchanged{" "}
                           {item.count === 1 ? "line" : "lines"} hidden — click
@@ -833,15 +903,19 @@ export function CompareWorkbench() {
       <div className="workbench-footer" aria-live="polite">
         <span
           className="status-pill"
-          data-state={!hasInputs ? "idle" : "ok"}
+          data-state={isPending ? "pending" : !hasInputs ? "idle" : "ok"}
         >
           <span className="status-dot" aria-hidden="true" />
           <span>
-            {!hasInputs
-              ? "Ready"
-              : compare.stats.identical
-                ? `${compare.formatLabel} · Identical`
-                : `${compare.formatLabel} · ${compare.stats.hunks} ${compare.stats.hunks === 1 ? "diff hunk" : "diff hunks"}`}
+            {isPending
+              ? manualMode
+                ? "Paused · Click Compare Now"
+                : "Updating…"
+              : !hasInputs
+                ? "Ready"
+                : compare.stats.identical
+                  ? `${compare.formatLabel} · Identical`
+                  : `${compare.formatLabel} · ${compare.stats.hunks} ${compare.stats.hunks === 1 ? "diff hunk" : "diff hunks"}`}
           </span>
         </span>
 
