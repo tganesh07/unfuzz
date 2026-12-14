@@ -9,6 +9,11 @@ import {
   runComparePreview,
 } from "./compare";
 import { DEFAULT_JSON_OPTIONS, formatJson, JSON_SAMPLE_INPUT } from "./json";
+import {
+  convertJsonData,
+  DEFAULT_JSON_CONVERTER_OPTIONS,
+  JSON_CONVERTER_SAMPLE_INPUT,
+} from "./jsonConverter";
 import { DEFAULT_JWT_OPTIONS, JWT_SAMPLE_INPUT, runJwtPreview } from "./jwt";
 import { DEFAULT_SQL_OPTIONS, formatSql, SQL_SAMPLE_INPUT } from "./sql";
 import type { AnyToolDefinition, ToolDefinition, ToolSlug } from "./types";
@@ -246,6 +251,39 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: transformBase64,
   },
+  "json-converter": {
+    slug: "json-converter",
+    name: "JSON ↔ YAML / CSV Converter",
+    shortName: "Convert",
+    badge: "JSON · YAML · CSV",
+    tagline:
+      "Convert seamlessly between JSON, YAML, and RFC 4180 CSV with nested object flattening.",
+    description:
+      "Transform JSON to YAML or CSV and parse YAML or CSV back to structured JSON locally in your browser with automatic quoting and type coercion.",
+    seoTitle: "JSON to YAML & CSV Converter — Bidirectional Client-Side Tool",
+    seoDescription:
+      "Convert JSON to YAML, YAML to JSON, JSON to CSV, and CSV to JSON 100% locally in your browser with dot-notation flattening and RFC 4180 quoting.",
+    keywords: [
+      "json to yaml",
+      "yaml to json",
+      "json to csv",
+      "csv to json",
+      "kubernetes yaml converter",
+      "client-side data converter",
+    ],
+    language: "json",
+    inputLabel: "Source Data",
+    outputLabel: "Converted Output",
+    inputPlaceholder: "Paste JSON, YAML, or CSV to convert locally...",
+    sampleInput: JSON_CONVERTER_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_JSON_CONVERTER_OPTIONS,
+    features: [
+      "Bidirectional JSON ↔ YAML (YAML 1.2 compliant)",
+      "JSON → CSV with nested object dot-flattening & RFC 4180 quoting",
+      "CSV → JSON with comma/semicolon/tab delimiters & type coercion",
+    ],
+    run: convertJsonData,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -256,6 +294,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["string-compare"],
   TOOL_REGISTRY["jwt-decoder"],
   TOOL_REGISTRY["base64"],
+  TOOL_REGISTRY["json-converter"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

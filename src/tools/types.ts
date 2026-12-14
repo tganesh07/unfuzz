@@ -5,7 +5,8 @@ export type ToolSlug =
   | "url-encoder"
   | "string-compare"
   | "jwt-decoder"
-  | "base64";
+  | "base64"
+  | "json-converter";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -83,6 +84,21 @@ export interface Base64Options {
   lineWrap: boolean;
 }
 
+export type JsonConvertDirection =
+  | "json-to-yaml"
+  | "yaml-to-json"
+  | "json-to-csv"
+  | "csv-to-json";
+
+export type CsvDelimiter = "," | ";" | "\t";
+
+export interface JsonConverterOptions {
+  direction: JsonConvertDirection;
+  indent: "2" | "4";
+  csvDelimiter: CsvDelimiter;
+  coerceTypes: boolean;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -91,6 +107,7 @@ export type ToolOptionsMap = {
   "string-compare": CompareOptions;
   "jwt-decoder": JwtDecoderOptions;
   base64: Base64Options;
+  "json-converter": JsonConverterOptions;
 };
 
 export interface FormatError {

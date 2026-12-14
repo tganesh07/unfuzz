@@ -4,6 +4,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { DEFAULT_BASE64_OPTIONS, transformBase64 } from "@/tools/base64";
 import { formatJson, DEFAULT_JSON_OPTIONS } from "@/tools/json";
+import {
+  convertJsonData,
+  DEFAULT_JSON_CONVERTER_OPTIONS,
+  flipConvertDirection,
+  JSON_CONVERT_DIRECTIONS,
+  JSON_CONVERTER_SAMPLES,
+} from "@/tools/jsonConverter";
 import { formatBytes, measureText } from "@/tools/metrics";
 import { getFormatDebounceMs, isLargePayload } from "@/tools/performance";
 import { TOOL_REGISTRY } from "@/tools/registry";
@@ -16,8 +23,12 @@ import {
 } from "@/tools/sql";
 import type {
   Base64Options,
+  CsvDelimiter,
+  EditorLanguage,
   FormatResult,
   IndentOption,
+  JsonConvertDirection,
+  JsonConverterOptions,
   JsonFormatterOptions,
   SqlDialect,
   SqlFormatterOptions,
@@ -64,6 +75,9 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
   const [base64Options, setBase64Options] = useState<Base64Options>(
     DEFAULT_BASE64_OPTIONS,
   );
+  const [convertOptions, setConvertOptions] = useState<JsonConverterOptions>(
+    DEFAULT_JSON_CONVERTER_OPTIONS,
+  );
 
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -104,9 +118,19 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
           return transformUrl(source, urlOptions);
         case "base64":
           return transformBase64(source, base64Options);
+        case "json-converter":
+          return convertJsonData(source, convertOptions);
       }
     },
-    [slug, sqlOptions, jsonOptions, xmlOptions, urlOptions, base64Options],
+    [
+      slug,
+      sqlOptions,
+      jsonOptions,
+      xmlOptions,
+      urlOptions,
+      base64Options,
+      convertOptions,
+    ],
   );
 
   const manualMode = isLargePayload(input.length);
@@ -136,14 +160,18 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
   const outputMetrics = useMemo(() => measureText(output), [output]);
 
   const handleLoadSample = useCallback(() => {
-    setInput(tool.sampleInput);
-    flush(tool.sampleInput);
+    const sample =
+      slug === "json-converter"
+        ? JSON_CONVERTER_SAMPLES[convertOptions.direction]
+        : tool.sampleInput;
+    setInput(sample);
+    flush(sample);
     if (slug === "url-encoder") {
       setUrlOptions((prev) => ({ ...prev, mode: "encode" }));
     } else if (slug === "base64") {
       setBase64Options((prev) => ({ ...prev, mode: "encode" }));
     }
-  }, [flush, slug, tool.sampleInput]);
+  }, [convertOptions.direction, flush, slug, tool.sampleInput]);
 
   const handlePaste = useCallback(async () => {
     if (typeof navigator === "undefined" || !navigator.clipboard?.readText) {
@@ -176,6 +204,11 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
       setBase64Options((prev) => ({
         ...prev,
         mode: prev.mode === "encode" ? "decode" : "encode",
+      }));
+    } else if (slug === "json-converter") {
+      setConvertOptions((prev) => ({
+        ...prev,
+        direction: flipConvertDirection(prev.direction),
       }));
     }
   }, [flush, input, isPending, result, runTool, slug]);
@@ -228,6 +261,20 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
   const indentDisabled =
     (slug === "json-formatter" && jsonOptions.mode === "minify") ||
     (slug === "xml-formatter" && xmlOptions.mode === "minify");
+
+  const inputLanguage: EditorLanguage =
+    slug === "json-converter"
+      ? convertOptions.direction.startsWith("json-")
+        ? "json"
+        : "plain"
+      : tool.language;
+
+  const outputLanguage: EditorLanguage =
+    slug === "json-converter"
+      ? convertOptions.direction.endsWith("-json")
+        ? "json"
+        : "plain"
+      : tool.language;
 
   return (
     <section className="workbench" aria-label={`${tool.name} workbench`}>
@@ -620,6 +667,95 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
               </button>
             </>
           )}
+
+          {slug === "json-converter" && (
+            <>
+              <div className="control-field">
+                <span className="control-label">Mode</span>
+                <div className="segmented" role="group" aria-label="Conversion direction">
+                  {JSON_CONVERT_DIRECTIONS.map((item) => (
+                    <button
+                      key={item.value}
+                      type="button"
+                      className="segmented-btn"
+                      data-active={convertOptions.direction === item.value}
+                      onClick={() =>
+                        setConvertOptions((prev) => ({
+                          ...prev,
+                          direction: item.value as JsonConvertDirection,
+                        }))
+                      }
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {convertOptions.direction !== "json-to-csv" && (
+                <div className="control-field">
+                  <span className="control-label">Indent</span>
+                  <div className="segmented" role="group" aria-label="Indentation">
+                    {(["2", "4"] as const).map((sp) => (
+                      <button
+                        key={sp}
+                        type="button"
+                        className="segmented-btn"
+                        data-active={convertOptions.indent === sp}
+                        onClick={() =>
+                          setConvertOptions((prev) => ({ ...prev, indent: sp }))
+                        }
+                      >
+                        {sp} sp
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {(convertOptions.direction === "json-to-csv" ||
+                convertOptions.direction === "csv-to-json") && (
+                <label className="control-field">
+                  <span className="control-label">Delimiter</span>
+                  <select
+                    className="select-control"
+                    value={convertOptions.csvDelimiter}
+                    onChange={(e) =>
+                      setConvertOptions((prev) => ({
+                        ...prev,
+                        csvDelimiter: e.target.value as CsvDelimiter,
+                      }))
+                    }
+                  >
+                    <option value=",">Comma (,)</option>
+                    <option value=";">Semicolon (;)</option>
+                    <option value={"\t"}>Tab (\t)</option>
+                  </select>
+                </label>
+              )}
+
+              {convertOptions.direction === "csv-to-json" && (
+                <button
+                  type="button"
+                  className="toggle-chip"
+                  role="switch"
+                  aria-checked={convertOptions.coerceTypes}
+                  data-checked={convertOptions.coerceTypes}
+                  onClick={() =>
+                    setConvertOptions((prev) => ({
+                      ...prev,
+                      coerceTypes: !prev.coerceTypes,
+                    }))
+                  }
+                >
+                  <span className="toggle-indicator" aria-hidden="true">
+                    {convertOptions.coerceTypes ? "✓" : ""}
+                  </span>
+                  <span>Parse types</span>
+                </button>
+              )}
+            </>
+          )}
         </div>
 
         {/* Utility Action Buttons */}
@@ -740,7 +876,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
           <div className="pane-header">
             <span className="pane-title">
               <span>{tool.inputLabel}</span>
-              <span className="pane-lang-tag">{tool.language}</span>
+              <span className="pane-lang-tag">{inputLanguage}</span>
             </span>
             <span className="pane-mini-metrics">
               {inputMetrics.lines} ln · {inputMetrics.chars} ch ·{" "}
@@ -751,7 +887,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
             <CodeEditor
               value={input}
               onChange={setInput}
-              language={tool.language}
+              language={inputLanguage}
               sqlDialect={effectiveSqlDialect}
               placeholder={tool.inputPlaceholder}
               ariaLabel={tool.inputLabel}
@@ -773,7 +909,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
           <div className="editor-host">
             <CodeEditor
               value={output}
-              language={tool.language}
+              language={outputLanguage}
               sqlDialect={effectiveSqlDialect}
               readOnly
               placeholder="Formatted output will appear here..."

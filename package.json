@@ -28,7 +28,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sql-formatter": "^15.6.1",
-    "xml-formatter": "^3.6.6"
+    "xml-formatter": "^3.6.6",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/diff": "^7.0.2",

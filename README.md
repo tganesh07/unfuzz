@@ -15,6 +15,7 @@
 | **String & Code Compare** | `/string-compare/` | Auto-senses & formats unformatted SQL, JSON, and XML before diffing, Side-by-side & Unified views, inline token highlights, Changes-only collapsing, and Prev/Next jump navigation |
 | **JWT Decoder & Inspector** | `/jwt-decoder/` | Decodes JWT & `Authorization: Bearer` tokens 100% locally with Header/Payload JSON highlighting, `alg: none` warning, and live `exp`/`iat`/`nbf` local & UTC claim inspection |
 | **Base64 Encode / Decode** | `/base64/` | UTF-8 safe Standard & URL-safe Base64 encoding/decoding with optional padding removal, 76-char MIME wrapping, and one-click round-trip Swap |
+| **JSON ↔ YAML / CSV Converter** | `/json-converter/` | Bidirectional JSON ↔ YAML, JSON → CSV with dot-notation flattening & RFC 4180 quoting, and CSV → JSON with custom delimiters & type coercion |
 
 ## Privacy Guarantees
 
