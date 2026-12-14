@@ -107,6 +107,17 @@ export function ConvertIcon(props: IconProps) {
   );
 }
 
+export function RegexIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <circle cx="6.5" cy="17.5" r="2" fill="currentColor" stroke="none" />
+      <path d="M15 5v10" />
+      <path d="m10.7 7.5 8.6 5" />
+      <path d="m19.3 7.5-8.6 5" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -125,6 +136,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <Base64Icon {...props} />;
     case "json-converter":
       return <ConvertIcon {...props} />;
+    case "regex-tester":
+      return <RegexIcon {...props} />;
   }
 }
 

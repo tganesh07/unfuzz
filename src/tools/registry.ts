@@ -15,6 +15,11 @@ import {
   JSON_CONVERTER_SAMPLE_INPUT,
 } from "./jsonConverter";
 import { DEFAULT_JWT_OPTIONS, JWT_SAMPLE_INPUT, runJwtPreview } from "./jwt";
+import {
+  DEFAULT_REGEX_OPTIONS,
+  REGEX_SAMPLE_INPUT,
+  runRegexPreview,
+} from "./regex";
 import { DEFAULT_SQL_OPTIONS, formatSql, SQL_SAMPLE_INPUT } from "./sql";
 import type { AnyToolDefinition, ToolDefinition, ToolSlug } from "./types";
 import { DEFAULT_URL_OPTIONS, transformUrl, URL_SAMPLE_INPUT } from "./url";
@@ -284,6 +289,38 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: convertJsonData,
   },
+  "regex-tester": {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    shortName: "Regex",
+    badge: "Matches & Groups",
+    tagline:
+      "Test regular expressions live with inline match highlights, capture groups, and replace preview.",
+    description:
+      "Evaluate JavaScript regular expressions 100% locally with g/i/m/s/u flags, named capture group inspection, live substitution preview, and common dev presets.",
+    seoTitle: "Regex Tester — Live Match Highlights, Groups & Replace Tool",
+    seoDescription:
+      "Test regular expressions locally in your browser with inline match highlighting, numbered and named capture groups, replace preview, and zero uploads.",
+    keywords: [
+      "regex tester",
+      "regular expression debugger",
+      "regex capture groups",
+      "regex replace preview",
+      "client-side regex tool",
+    ],
+    language: "plain",
+    inputLabel: "Test String",
+    outputLabel: "Matches",
+    inputPlaceholder: "Paste text or logs to test regex matches...",
+    sampleInput: REGEX_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_REGEX_OPTIONS,
+    features: [
+      "Live inline match highlighting with g, i, m, s, u flags",
+      "Numbered & named capture group breakdown table",
+      "Live Replace preview + built-in Logs, Email, IPv4 & UUID presets",
+    ],
+    run: runRegexPreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -295,6 +332,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["jwt-decoder"],
   TOOL_REGISTRY["base64"],
   TOOL_REGISTRY["json-converter"],
+  TOOL_REGISTRY["regex-tester"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);
