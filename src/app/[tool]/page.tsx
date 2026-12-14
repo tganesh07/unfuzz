@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CompareWorkbench } from "@/components/CompareWorkbench";
 import { CronWorkbench } from "@/components/CronWorkbench";
+import { GeneratorsWorkbench } from "@/components/GeneratorsWorkbench";
 import { HashWorkbench } from "@/components/HashWorkbench";
 import { ToolIcon } from "@/components/Icons";
 import { JwtWorkbench } from "@/components/JwtWorkbench";
@@ -110,6 +111,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <CronWorkbench />
         ) : tool.slug === "text-tools" ? (
           <TextToolsWorkbench />
+        ) : tool.slug === "generators" ? (
+          <GeneratorsWorkbench />
         ) : (
           <ToolWorkbench slug={tool.slug} />
         )}

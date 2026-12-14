@@ -11,7 +11,8 @@ export type ToolSlug =
   | "hash-generator"
   | "timestamp"
   | "cron-parser"
-  | "text-tools";
+  | "text-tools"
+  | "generators";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -161,6 +162,28 @@ export interface TextToolsOptions {
   outputFormat: TextOutputFormat;
 }
 
+export type GeneratorMode =
+  | "uuid-v7"
+  | "uuid-v4"
+  | "api-key"
+  | "hex-secret"
+  | "password";
+
+export interface GeneratorsOptions {
+  mode: GeneratorMode;
+  count: number;
+  uppercase: boolean;
+  hyphens: boolean;
+  secretBytes: number;
+  apiKeyPrefix: string;
+  passwordLength: number;
+  includeUpper: boolean;
+  includeLower: boolean;
+  includeDigits: boolean;
+  includeSymbols: boolean;
+  excludeAmbiguous: boolean;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -175,6 +198,7 @@ export type ToolOptionsMap = {
   timestamp: TimestampOptions;
   "cron-parser": CronParserOptions;
   "text-tools": TextToolsOptions;
+  generators: GeneratorsOptions;
 };
 
 export interface FormatError {
