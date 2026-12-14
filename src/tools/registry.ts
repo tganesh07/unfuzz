@@ -9,6 +9,11 @@ import {
   runComparePreview,
 } from "./compare";
 import {
+  CRON_SAMPLE_INPUT,
+  DEFAULT_CRON_OPTIONS,
+  runCronPreview,
+} from "./cron";
+import {
   DEFAULT_HASH_OPTIONS,
   HASH_SAMPLE_INPUT,
   runHashPreview,
@@ -396,6 +401,39 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: runTimestampPreview,
   },
+  "cron-parser": {
+    slug: "cron-parser",
+    name: "Cron Expression Explainer",
+    shortName: "Cron",
+    badge: "Schedule & Runs",
+    tagline:
+      "Translate 5-field cron expressions and @macros into plain English with upcoming run dates.",
+    description:
+      "Parse and validate POSIX cron expressions locally with field-by-field explanations, next scheduled run previews in UTC or Local time, and quick presets.",
+    seoTitle: "Cron Expression Explainer — Human-Readable Schedule & Next Runs",
+    seoDescription:
+      "Explain 5-field POSIX cron expressions and @daily/@hourly macros in plain English and preview upcoming UTC or Local run times 100% locally.",
+    keywords: [
+      "cron expression explainer",
+      "cron parser",
+      "cron schedule calculator",
+      "crontab debugger",
+      "next cron runs",
+      "client-side cron tool",
+    ],
+    language: "plain",
+    inputLabel: "Cron Expression",
+    outputLabel: "Plain-English Summary",
+    inputPlaceholder: "e.g. 30 9 * * 1-5 or @daily",
+    sampleInput: CRON_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_CRON_OPTIONS,
+    features: [
+      "Plain-English explanation for 5-field POSIX cron & @macros",
+      "Field-by-field breakdown supporting ranges, steps, JAN–DEC & SUN–SAT",
+      "Calculates next 5, 10, or 20 scheduled runs in UTC or Local time",
+    ],
+    run: runCronPreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -410,6 +448,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["regex-tester"],
   TOOL_REGISTRY["hash-generator"],
   TOOL_REGISTRY.timestamp,
+  TOOL_REGISTRY["cron-parser"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);
