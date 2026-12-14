@@ -1548,6 +1548,217 @@ kbd {
   color: var(--text-muted);
 }
 
+/* Regex Tester Workbench */
+.regex-pattern-bar {
+  padding: 12px 16px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.regex-input-shell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-editor);
+}
+
+.regex-input-shell:focus-within {
+  border-color: var(--accent);
+}
+
+.regex-slash {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  user-select: none;
+}
+
+.regex-pattern-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding: 5px 2px;
+}
+
+.regex-pattern-input:focus {
+  outline: none;
+}
+
+.regex-flags-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.regex-flag-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.regex-flag-btn[data-active="true"] {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.regex-replace-bar {
+  padding: 9px 16px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.regex-replace-field {
+  width: 100%;
+}
+
+.regex-replace-input {
+  flex: 1;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-editor);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.regex-pane-host {
+  height: clamp(280px, 38vh, 460px);
+  max-height: clamp(280px, 38vh, 460px);
+}
+
+.regex-textarea,
+.regex-highlight-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: none;
+  background-color: var(--bg-editor);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  word-break: break-word;
+  resize: none;
+}
+
+.regex-textarea:focus {
+  outline: none;
+}
+
+.regex-muted-msg {
+  color: var(--text-muted);
+}
+
+.regex-mark {
+  background-color: rgba(228, 162, 152, 0.28);
+  color: inherit;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(228, 162, 152, 0.45);
+}
+
+.regex-mark-alt {
+  background-color: rgba(240, 194, 127, 0.28);
+  color: inherit;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(240, 194, 127, 0.45);
+}
+
+[data-theme="light"] .regex-mark {
+  background-color: rgba(143, 63, 53, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(143, 63, 53, 0.35);
+}
+
+[data-theme="light"] .regex-mark-alt {
+  background-color: rgba(180, 105, 24, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(180, 105, 24, 0.35);
+}
+
+.regex-matches-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  padding: 14px;
+  max-height: 260px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.regex-match-card {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.regex-match-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+}
+
+.regex-match-idx {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.regex-match-pos {
+  color: var(--text-muted);
+}
+
+.regex-match-val {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.regex-groups-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.regex-group-chip {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.regex-group-key {
+  color: var(--accent);
+}
+
 /* Tool SEO / Details Footer below Workbench */
 .tool-details-grid {
   display: grid;

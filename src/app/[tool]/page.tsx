@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CompareWorkbench } from "@/components/CompareWorkbench";
 import { ToolIcon } from "@/components/Icons";
 import { JwtWorkbench } from "@/components/JwtWorkbench";
+import { RegexWorkbench } from "@/components/RegexWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { buildCanonicalUrl, SITE_CONFIG } from "@/config/site";
 import { getToolBySlug, TOOL_SLUGS, TOOLS } from "@/tools/registry";
@@ -95,6 +96,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <CompareWorkbench />
         ) : tool.slug === "jwt-decoder" ? (
           <JwtWorkbench />
+        ) : tool.slug === "regex-tester" ? (
+          <RegexWorkbench />
         ) : (
           <ToolWorkbench slug={tool.slug} />
         )}

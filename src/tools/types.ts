@@ -6,7 +6,8 @@ export type ToolSlug =
   | "string-compare"
   | "jwt-decoder"
   | "base64"
-  | "json-converter";
+  | "json-converter"
+  | "regex-tester";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -99,6 +100,12 @@ export interface JsonConverterOptions {
   coerceTypes: boolean;
 }
 
+export interface RegexTesterOptions {
+  pattern: string;
+  flags: string;
+  replacement: string;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -108,6 +115,7 @@ export type ToolOptionsMap = {
   "jwt-decoder": JwtDecoderOptions;
   base64: Base64Options;
   "json-converter": JsonConverterOptions;
+  "regex-tester": RegexTesterOptions;
 };
 
 export interface FormatError {
