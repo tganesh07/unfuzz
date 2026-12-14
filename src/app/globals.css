@@ -1759,6 +1759,95 @@ kbd {
   color: var(--accent);
 }
 
+/* Hash & HMAC Generator Workbench */
+.inline-text-input {
+  height: 32px;
+  min-width: 190px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.inline-text-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.hash-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background-color: var(--bg-surface);
+}
+
+.hash-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hash-row-matched {
+  border-color: var(--status-ok);
+  background-color: var(--status-ok-soft);
+}
+
+.hash-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hash-alg-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hash-note-text {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.hash-row-value-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hash-digest-value {
+  font-size: 0.81rem;
+  color: var(--text-primary);
+  word-break: break-all;
+  flex: 1;
+}
+
+.hash-verify-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.hash-verify-field {
+  flex: 1;
+  min-width: 240px;
+}
+
 /* Tool SEO / Details Footer below Workbench */
 .tool-details-grid {
   display: grid;

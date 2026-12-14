@@ -8,6 +8,11 @@ import {
   DEFAULT_COMPARE_SAMPLE,
   runComparePreview,
 } from "./compare";
+import {
+  DEFAULT_HASH_OPTIONS,
+  HASH_SAMPLE_INPUT,
+  runHashPreview,
+} from "./hash";
 import { DEFAULT_JSON_OPTIONS, formatJson, JSON_SAMPLE_INPUT } from "./json";
 import {
   convertJsonData,
@@ -321,6 +326,38 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: runRegexPreview,
   },
+  "hash-generator": {
+    slug: "hash-generator",
+    name: "Hash & HMAC Generator",
+    shortName: "Hash",
+    badge: "SHA · MD5 · HMAC",
+    tagline:
+      "Compute SHA-256, SHA-512, SHA-384, SHA-1, MD5, and HMAC signatures via Web Crypto.",
+    description:
+      "Generate cryptographic hashes and HMAC signatures locally in your browser with hex/Base64 output and instant checksum verification.",
+    seoTitle: "Hash & HMAC Generator — SHA-256, SHA-512, MD5 & Webhook Signatures",
+    seoDescription:
+      "Compute SHA-256, SHA-512, SHA-384, SHA-1, MD5, and HMAC-SHA256/512 signatures 100% client-side using Web Crypto with instant expected-hash verification.",
+    keywords: [
+      "sha256 generator",
+      "hmac sha256",
+      "md5 hash generator",
+      "webhook signature verifier",
+      "client-side hash tool",
+    ],
+    language: "plain",
+    inputLabel: "Input Payload",
+    outputLabel: "Digests",
+    inputPlaceholder: "Paste text or payload to hash locally...",
+    sampleInput: HASH_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_HASH_OPTIONS,
+    features: [
+      "SHA-256, SHA-512, SHA-384, SHA-1 & RFC 1321 MD5 in one view",
+      "Optional secret key for HMAC-SHA256 & HMAC-SHA512 webhook checks",
+      "Hex (lower/UPPER) & Base64 output + instant checksum match verifier",
+    ],
+    run: runHashPreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -333,6 +370,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["base64"],
   TOOL_REGISTRY["json-converter"],
   TOOL_REGISTRY["regex-tester"],
+  TOOL_REGISTRY["hash-generator"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

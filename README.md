@@ -17,6 +17,7 @@
 | **Base64 Encode / Decode** | `/base64/` | UTF-8 safe Standard & URL-safe Base64 encoding/decoding with optional padding removal, 76-char MIME wrapping, and one-click round-trip Swap |
 | **JSON ↔ YAML / CSV Converter** | `/json-converter/` | Bidirectional JSON ↔ YAML, JSON → CSV with dot-notation flattening & RFC 4180 quoting, and CSV → JSON with custom delimiters & type coercion |
 | **Regex Tester** | `/regex-tester/` | Live inline match highlighting (`g`/`i`/`m`/`s`/`u`), numbered & named capture groups, Replace preview, and developer presets |
+| **Hash & HMAC Generator** | `/hash-generator/` | Web Crypto SHA-256/512/384/1, RFC 1321 MD5, HMAC-SHA256/512, hex/HEX/Base64 output, and instant expected-checksum verification |
 
 ## Privacy Guarantees
 

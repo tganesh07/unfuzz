@@ -57,7 +57,10 @@ const INDENT_CHOICES: ReadonlyArray<{ value: IndentOption; label: string }> = [
 ];
 
 interface ToolWorkbenchProps {
-  slug: Exclude<ToolSlug, "string-compare" | "jwt-decoder" | "regex-tester">;
+  slug: Exclude<
+    ToolSlug,
+    "string-compare" | "jwt-decoder" | "regex-tester" | "hash-generator"
+  >;
 }
 
 export function ToolWorkbench({ slug }: ToolWorkbenchProps) {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CompareWorkbench } from "@/components/CompareWorkbench";
+import { HashWorkbench } from "@/components/HashWorkbench";
 import { ToolIcon } from "@/components/Icons";
 import { JwtWorkbench } from "@/components/JwtWorkbench";
 import { RegexWorkbench } from "@/components/RegexWorkbench";
@@ -98,6 +99,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <JwtWorkbench />
         ) : tool.slug === "regex-tester" ? (
           <RegexWorkbench />
+        ) : tool.slug === "hash-generator" ? (
+          <HashWorkbench />
         ) : (
           <ToolWorkbench slug={tool.slug} />
         )}

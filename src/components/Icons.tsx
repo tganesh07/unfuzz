@@ -118,6 +118,14 @@ export function RegexIcon(props: IconProps) {
   );
 }
 
+export function HashIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -138,6 +146,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <ConvertIcon {...props} />;
     case "regex-tester":
       return <RegexIcon {...props} />;
+    case "hash-generator":
+      return <HashIcon {...props} />;
   }
 }
 

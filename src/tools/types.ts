@@ -7,7 +7,8 @@ export type ToolSlug =
   | "jwt-decoder"
   | "base64"
   | "json-converter"
-  | "regex-tester";
+  | "regex-tester"
+  | "hash-generator";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -106,6 +107,13 @@ export interface RegexTesterOptions {
   replacement: string;
 }
 
+export type HashOutputEncoding = "hex" | "HEX" | "base64";
+
+export interface HashGeneratorOptions {
+  encoding: HashOutputEncoding;
+  hmacSecret: string;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -116,6 +124,7 @@ export type ToolOptionsMap = {
   base64: Base64Options;
   "json-converter": JsonConverterOptions;
   "regex-tester": RegexTesterOptions;
+  "hash-generator": HashGeneratorOptions;
 };
 
 export interface FormatError {
