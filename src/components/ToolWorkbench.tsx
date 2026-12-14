@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { DEFAULT_BASE64_OPTIONS, transformBase64 } from "@/tools/base64";
 import { formatJson, DEFAULT_JSON_OPTIONS } from "@/tools/json";
 import { formatBytes, measureText } from "@/tools/metrics";
 import { getFormatDebounceMs, isLargePayload } from "@/tools/performance";
@@ -14,6 +15,7 @@ import {
   SQL_KEYWORD_CASES,
 } from "@/tools/sql";
 import type {
+  Base64Options,
   FormatResult,
   IndentOption,
   JsonFormatterOptions,
@@ -59,6 +61,9 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
     useState<XmlFormatterOptions>(DEFAULT_XML_OPTIONS);
   const [urlOptions, setUrlOptions] =
     useState<UrlEncoderOptions>(DEFAULT_URL_OPTIONS);
+  const [base64Options, setBase64Options] = useState<Base64Options>(
+    DEFAULT_BASE64_OPTIONS,
+  );
 
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -97,9 +102,11 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
           return formatXml(source, xmlOptions);
         case "url-encoder":
           return transformUrl(source, urlOptions);
+        case "base64":
+          return transformBase64(source, base64Options);
       }
     },
-    [slug, sqlOptions, jsonOptions, xmlOptions, urlOptions],
+    [slug, sqlOptions, jsonOptions, xmlOptions, urlOptions, base64Options],
   );
 
   const manualMode = isLargePayload(input.length);
@@ -133,6 +140,8 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
     flush(tool.sampleInput);
     if (slug === "url-encoder") {
       setUrlOptions((prev) => ({ ...prev, mode: "encode" }));
+    } else if (slug === "base64") {
+      setBase64Options((prev) => ({ ...prev, mode: "encode" }));
     }
   }, [flush, slug, tool.sampleInput]);
 
@@ -160,6 +169,11 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
     flush(nextOutput);
     if (slug === "url-encoder") {
       setUrlOptions((prev) => ({
+        ...prev,
+        mode: prev.mode === "encode" ? "decode" : "encode",
+      }));
+    } else if (slug === "base64") {
+      setBase64Options((prev) => ({
         ...prev,
         mode: prev.mode === "encode" ? "decode" : "encode",
       }));
@@ -507,6 +521,105 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
               </button>
             </>
           )}
+
+          {slug === "base64" && (
+            <>
+              <div className="control-field">
+                <span className="control-label">Action</span>
+                <div className="segmented" role="group" aria-label="Base64 action">
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={base64Options.mode === "encode"}
+                    onClick={() =>
+                      setBase64Options((prev) => ({ ...prev, mode: "encode" }))
+                    }
+                  >
+                    Encode
+                  </button>
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={base64Options.mode === "decode"}
+                    onClick={() =>
+                      setBase64Options((prev) => ({ ...prev, mode: "decode" }))
+                    }
+                  >
+                    Decode
+                  </button>
+                </div>
+              </div>
+
+              <div className="control-field">
+                <span className="control-label">Variant</span>
+                <div className="segmented" role="group" aria-label="Base64 variant">
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={base64Options.variant === "standard"}
+                    onClick={() =>
+                      setBase64Options((prev) => ({
+                        ...prev,
+                        variant: "standard",
+                      }))
+                    }
+                  >
+                    Standard
+                  </button>
+                  <button
+                    type="button"
+                    className="segmented-btn"
+                    data-active={base64Options.variant === "url"}
+                    onClick={() =>
+                      setBase64Options((prev) => ({ ...prev, variant: "url" }))
+                    }
+                  >
+                    URL-safe
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="toggle-chip"
+                role="switch"
+                aria-checked={base64Options.noPadding}
+                data-checked={base64Options.noPadding}
+                disabled={base64Options.mode === "decode"}
+                onClick={() =>
+                  setBase64Options((prev) => ({
+                    ...prev,
+                    noPadding: !prev.noPadding,
+                  }))
+                }
+              >
+                <span className="toggle-indicator" aria-hidden="true">
+                  {base64Options.noPadding ? "✓" : ""}
+                </span>
+                <span>No padding</span>
+              </button>
+
+              <button
+                type="button"
+                className="toggle-chip"
+                role="switch"
+                aria-checked={base64Options.lineWrap}
+                data-checked={base64Options.lineWrap}
+                disabled={base64Options.mode === "decode"}
+                onClick={() =>
+                  setBase64Options((prev) => ({
+                    ...prev,
+                    lineWrap: !prev.lineWrap,
+                  }))
+                }
+              >
+                <span className="toggle-indicator" aria-hidden="true">
+                  {base64Options.lineWrap ? "✓" : ""}
+                </span>
+                <span>Wrap 76</span>
+              </button>
+            </>
+          )}
         </div>
 
         {/* Utility Action Buttons */}
@@ -537,7 +650,7 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
             onClick={handleSwap}
             disabled={!output && !isPending}
             title={
-              slug === "url-encoder"
+              slug === "url-encoder" || slug === "base64"
                 ? "Move output to input and flip Encode/Decode"
                 : "Move formatted output back to input"
             }

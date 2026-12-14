@@ -4,7 +4,8 @@ export type ToolSlug =
   | "xml-formatter"
   | "url-encoder"
   | "string-compare"
-  | "jwt-decoder";
+  | "jwt-decoder"
+  | "base64";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -72,6 +73,16 @@ export interface JwtDecoderOptions {
   sortKeys: boolean;
 }
 
+export type Base64Mode = "encode" | "decode";
+export type Base64Variant = "standard" | "url";
+
+export interface Base64Options {
+  mode: Base64Mode;
+  variant: Base64Variant;
+  noPadding: boolean;
+  lineWrap: boolean;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -79,6 +90,7 @@ export type ToolOptionsMap = {
   "url-encoder": UrlEncoderOptions;
   "string-compare": CompareOptions;
   "jwt-decoder": JwtDecoderOptions;
+  base64: Base64Options;
 };
 
 export interface FormatError {
