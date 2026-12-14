@@ -6,6 +6,7 @@ import { HashWorkbench } from "@/components/HashWorkbench";
 import { ToolIcon } from "@/components/Icons";
 import { JwtWorkbench } from "@/components/JwtWorkbench";
 import { RegexWorkbench } from "@/components/RegexWorkbench";
+import { TimestampWorkbench } from "@/components/TimestampWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { buildCanonicalUrl, SITE_CONFIG } from "@/config/site";
 import { getToolBySlug, TOOL_SLUGS, TOOLS } from "@/tools/registry";
@@ -101,6 +102,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <RegexWorkbench />
         ) : tool.slug === "hash-generator" ? (
           <HashWorkbench />
+        ) : tool.slug === "timestamp" ? (
+          <TimestampWorkbench />
         ) : (
           <ToolWorkbench slug={tool.slug} />
         )}
