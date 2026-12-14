@@ -154,6 +154,19 @@ export function TextListIcon(props: IconProps) {
   );
 }
 
+export function GeneratorIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -182,6 +195,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <CronIcon {...props} />;
     case "text-tools":
       return <TextListIcon {...props} />;
+    case "generators":
+      return <GeneratorIcon {...props} />;
   }
 }
 

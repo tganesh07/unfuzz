@@ -2203,6 +2203,69 @@ kbd {
   gap: 6px;
 }
 
+/* UUID & Secret Generator Workbench */
+.gen-options-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.gen-prefix-input {
+  min-width: 120px;
+  width: 130px;
+}
+
+.gen-range {
+  width: 140px;
+  accent-color: var(--accent);
+}
+
+.gen-entropy-pills {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gen-output-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  max-height: clamp(320px, 50vh, 540px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--bg-surface);
+}
+
+.gen-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+}
+
+.gen-row-idx {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.gen-row-val {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
 /* Tool SEO / Details Footer below Workbench */
 .tool-details-grid {
   display: grid;

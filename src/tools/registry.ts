@@ -14,6 +14,11 @@ import {
   runCronPreview,
 } from "./cron";
 import {
+  DEFAULT_GENERATORS_OPTIONS,
+  GENERATORS_SAMPLE_INPUT,
+  runGeneratorsPreview,
+} from "./generators";
+import {
   DEFAULT_HASH_OPTIONS,
   HASH_SAMPLE_INPUT,
   runHashPreview,
@@ -473,6 +478,40 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: runTextToolsPreview,
   },
+  generators: {
+    slug: "generators",
+    name: "UUID & Secret Generator",
+    shortName: "UUID",
+    badge: "v4 · v7 · Keys",
+    tagline:
+      "Generate cryptographically secure UUID v7/v4, API keys, hex secrets, and strong passwords.",
+    description:
+      "Create RFC 9562 time-ordered UUID v7, UUID v4, prefixed Base64URL API keys, hex keys, and rejection-sampled passwords locally using Web Crypto CSPRNG.",
+    seoTitle:
+      "UUID v4 / v7 & Secret Generator — CSPRNG API Keys & Passwords",
+    seoDescription:
+      "Generate bulk UUID v7, UUID v4, URL-safe API keys, 256-bit hex secrets, and strong passwords 100% locally using browser crypto.getRandomValues().",
+    keywords: [
+      "uuid v7 generator",
+      "uuid v4 generator",
+      "api key generator",
+      "jwt secret generator",
+      "strong password generator",
+      "client-side uuid generator",
+    ],
+    language: "plain",
+    inputLabel: "Generator Type",
+    outputLabel: "Generated Values",
+    inputPlaceholder: "Generated via browser Web Crypto...",
+    sampleInput: GENERATORS_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_GENERATORS_OPTIONS,
+    features: [
+      "RFC 9562 time-ordered UUID v7 & RFC 4122 UUID v4 with bulk output",
+      "Prefixed URL-safe API keys & 128–512 bit cryptographic hex secrets",
+      "Unbiased CSPRNG passwords with live Shannon entropy bit readout",
+    ],
+    run: runGeneratorsPreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -489,6 +528,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY.timestamp,
   TOOL_REGISTRY["cron-parser"],
   TOOL_REGISTRY["text-tools"],
+  TOOL_REGISTRY.generators,
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

@@ -21,6 +21,7 @@
 | **Timestamp & Timezone Converter** | `/timestamp/` | Auto-detects Unix s/ms/µs/ns epochs and ISO/RFC/SQL dates with live clock, relative deltas, and multi-timezone conversion |
 | **Cron Expression Explainer** | `/cron-parser/` | Translates 5-field POSIX cron expressions and `@macros` into plain English with field breakdown and next UTC/Local run times |
 | **Text Cleaner & SQL IN Builder** | `/text-tools/` | Trim, deduplicate, natural-sort, change case, and convert raw lists into SQL `IN (...)` clauses, JSON arrays, or CSV |
+| **UUID & Secret Generator** | `/generators/` | CSPRNG UUID v7 (time-ordered), UUID v4, prefixed URL-safe API keys, hex secrets, and unbiased passwords with entropy calculation |
 
 ## Privacy Guarantees
 
