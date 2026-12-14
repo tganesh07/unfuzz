@@ -26,6 +26,11 @@ import {
   runRegexPreview,
 } from "./regex";
 import { DEFAULT_SQL_OPTIONS, formatSql, SQL_SAMPLE_INPUT } from "./sql";
+import {
+  DEFAULT_TIMESTAMP_OPTIONS,
+  runTimestampPreview,
+  TIMESTAMP_SAMPLE_INPUT,
+} from "./timestamp";
 import type { AnyToolDefinition, ToolDefinition, ToolSlug } from "./types";
 import { DEFAULT_URL_OPTIONS, transformUrl, URL_SAMPLE_INPUT } from "./url";
 import { DEFAULT_XML_OPTIONS, formatXml, XML_SAMPLE_INPUT } from "./xml";
@@ -358,6 +363,39 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: runHashPreview,
   },
+  timestamp: {
+    slug: "timestamp",
+    name: "Timestamp & Timezone Converter",
+    shortName: "Time",
+    badge: "Epoch & ISO",
+    tagline:
+      "Convert Unix epochs (s/ms/µs/ns) and ISO/SQL dates across Local, UTC, and global timezones.",
+    description:
+      "Bidirectional Unix epoch and date-string converter with auto-unit detection, relative time deltas, and multi-timezone readouts 100% locally.",
+    seoTitle: "Unix Timestamp & Timezone Converter — Epoch, ISO 8601 & UTC",
+    seoDescription:
+      "Convert Unix timestamps (seconds, milliseconds, microseconds, nanoseconds) to ISO 8601, SQL datetime, and world timezones locally in your browser.",
+    keywords: [
+      "unix timestamp converter",
+      "epoch converter",
+      "iso 8601 converter",
+      "timezone converter",
+      "milliseconds to date",
+      "client-side timestamp tool",
+    ],
+    language: "plain",
+    inputLabel: "Epoch / Date",
+    outputLabel: "ISO 8601 UTC",
+    inputPlaceholder: "Paste Unix epoch or ISO / SQL date string...",
+    sampleInput: TIMESTAMP_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_TIMESTAMP_OPTIONS,
+    features: [
+      "Auto-detects Unix seconds, milliseconds, microseconds & nanoseconds",
+      "Parses ISO 8601, RFC 2822 & SQL datetimes with UTC/Local toggle",
+      "Instant readouts across Local, UTC & 10 major global timezones",
+    ],
+    run: runTimestampPreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -371,6 +409,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["json-converter"],
   TOOL_REGISTRY["regex-tester"],
   TOOL_REGISTRY["hash-generator"],
+  TOOL_REGISTRY.timestamp,
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

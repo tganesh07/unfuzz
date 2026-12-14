@@ -8,7 +8,8 @@ export type ToolSlug =
   | "base64"
   | "json-converter"
   | "regex-tester"
-  | "hash-generator";
+  | "hash-generator"
+  | "timestamp";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -114,6 +115,13 @@ export interface HashGeneratorOptions {
   hmacSecret: string;
 }
 
+export type TimestampUnitMode = "auto" | "s" | "ms" | "us" | "ns";
+
+export interface TimestampOptions {
+  unitMode: TimestampUnitMode;
+  assumeUtcForNaive: boolean;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -125,6 +133,7 @@ export type ToolOptionsMap = {
   "json-converter": JsonConverterOptions;
   "regex-tester": RegexTesterOptions;
   "hash-generator": HashGeneratorOptions;
+  timestamp: TimestampOptions;
 };
 
 export interface FormatError {
