@@ -2184,6 +2184,25 @@ kbd {
   }
 }
 
+/* Text Cleaner & SQL IN Builder */
+.text-toggles-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.text-stats-pills {
+  margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Tool SEO / Details Footer below Workbench */
 .tool-details-grid {
   display: grid;

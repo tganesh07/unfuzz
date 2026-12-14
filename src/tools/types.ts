@@ -10,7 +10,8 @@ export type ToolSlug =
   | "regex-tester"
   | "hash-generator"
   | "timestamp"
-  | "cron-parser";
+  | "cron-parser"
+  | "text-tools";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -130,6 +131,36 @@ export interface CronParserOptions {
   runCount: number;
 }
 
+export type TextSplitMode = "newline" | "smart";
+export type TextSortMode = "none" | "natural" | "asc" | "desc" | "length";
+export type TextCaseMode =
+  | "keep"
+  | "lower"
+  | "upper"
+  | "title"
+  | "camel"
+  | "pascal"
+  | "snake"
+  | "kebab";
+export type TextOutputFormat =
+  | "lines"
+  | "sql-in-string"
+  | "sql-in-number"
+  | "quoted-lines"
+  | "json-array"
+  | "csv";
+
+export interface TextToolsOptions {
+  splitMode: TextSplitMode;
+  trim: boolean;
+  removeEmpty: boolean;
+  deduplicate: boolean;
+  caseSensitiveDedupe: boolean;
+  sortMode: TextSortMode;
+  caseMode: TextCaseMode;
+  outputFormat: TextOutputFormat;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -143,6 +174,7 @@ export type ToolOptionsMap = {
   "hash-generator": HashGeneratorOptions;
   timestamp: TimestampOptions;
   "cron-parser": CronParserOptions;
+  "text-tools": TextToolsOptions;
 };
 
 export interface FormatError {

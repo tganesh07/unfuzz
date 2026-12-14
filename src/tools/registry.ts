@@ -32,6 +32,11 @@ import {
 } from "./regex";
 import { DEFAULT_SQL_OPTIONS, formatSql, SQL_SAMPLE_INPUT } from "./sql";
 import {
+  DEFAULT_TEXT_TOOLS_OPTIONS,
+  runTextToolsPreview,
+  TEXT_TOOLS_SAMPLE_INPUT,
+} from "./textTools";
+import {
   DEFAULT_TIMESTAMP_OPTIONS,
   runTimestampPreview,
   TIMESTAMP_SAMPLE_INPUT,
@@ -434,6 +439,40 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: runCronPreview,
   },
+  "text-tools": {
+    slug: "text-tools",
+    name: "Text Cleaner & SQL IN Builder",
+    shortName: "List/IN",
+    badge: "Dedupe · SQL IN",
+    tagline:
+      "Clean, deduplicate, sort, change case, and convert raw lists into SQL IN (...) clauses or JSON arrays.",
+    description:
+      "Transform raw columns of IDs or lines into SQL IN (...) clauses, JSON arrays, CSV, or cleaned lists with deduplication, natural sorting, and case conversion.",
+    seoTitle:
+      "Text List Cleaner & SQL IN Clause Builder — Dedupe, Sort & Quote",
+    seoDescription:
+      "Deduplicate, trim, sort, change case, and wrap raw lists into SQL IN ('a', 'b'), numeric SQL IN, JSON arrays, or CSV 100% locally in your browser.",
+    keywords: [
+      "sql in clause generator",
+      "list to sql in",
+      "remove duplicate lines",
+      "text list cleaner",
+      "camel case snake case converter",
+      "client-side text tool",
+    ],
+    language: "plain",
+    inputLabel: "Raw List / Text",
+    outputLabel: "Cleaned Output",
+    inputPlaceholder: "Paste IDs, emails, or lines to clean...",
+    sampleInput: TEXT_TOOLS_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_TEXT_TOOLS_OPTIONS,
+    features: [
+      "One-click SQL IN ('a', 'b') & numeric SQL IN (1, 2) with quote escaping",
+      "Trim, remove blank lines, deduplicate & Natural / A–Z / Length sort",
+      "Convert to JSON Array, CSV, camelCase, snake_case, kebab-case & more",
+    ],
+    run: runTextToolsPreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -449,6 +488,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["hash-generator"],
   TOOL_REGISTRY.timestamp,
   TOOL_REGISTRY["cron-parser"],
+  TOOL_REGISTRY["text-tools"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

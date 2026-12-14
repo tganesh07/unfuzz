@@ -20,6 +20,7 @@
 | **Hash & HMAC Generator** | `/hash-generator/` | Web Crypto SHA-256/512/384/1, RFC 1321 MD5, HMAC-SHA256/512, hex/HEX/Base64 output, and instant expected-checksum verification |
 | **Timestamp & Timezone Converter** | `/timestamp/` | Auto-detects Unix s/ms/µs/ns epochs and ISO/RFC/SQL dates with live clock, relative deltas, and multi-timezone conversion |
 | **Cron Expression Explainer** | `/cron-parser/` | Translates 5-field POSIX cron expressions and `@macros` into plain English with field breakdown and next UTC/Local run times |
+| **Text Cleaner & SQL IN Builder** | `/text-tools/` | Trim, deduplicate, natural-sort, change case, and convert raw lists into SQL `IN (...)` clauses, JSON arrays, or CSV |
 
 ## Privacy Guarantees
 

@@ -7,6 +7,7 @@ import { HashWorkbench } from "@/components/HashWorkbench";
 import { ToolIcon } from "@/components/Icons";
 import { JwtWorkbench } from "@/components/JwtWorkbench";
 import { RegexWorkbench } from "@/components/RegexWorkbench";
+import { TextToolsWorkbench } from "@/components/TextToolsWorkbench";
 import { TimestampWorkbench } from "@/components/TimestampWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { buildCanonicalUrl, SITE_CONFIG } from "@/config/site";
@@ -107,6 +108,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <TimestampWorkbench />
         ) : tool.slug === "cron-parser" ? (
           <CronWorkbench />
+        ) : tool.slug === "text-tools" ? (
+          <TextToolsWorkbench />
         ) : (
           <ToolWorkbench slug={tool.slug} />
         )}
