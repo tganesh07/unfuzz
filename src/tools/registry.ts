@@ -4,6 +4,7 @@ import {
   runComparePreview,
 } from "./compare";
 import { DEFAULT_JSON_OPTIONS, formatJson, JSON_SAMPLE_INPUT } from "./json";
+import { DEFAULT_JWT_OPTIONS, JWT_SAMPLE_INPUT, runJwtPreview } from "./jwt";
 import { DEFAULT_SQL_OPTIONS, formatSql, SQL_SAMPLE_INPUT } from "./sql";
 import type { AnyToolDefinition, ToolDefinition, ToolSlug } from "./types";
 import { DEFAULT_URL_OPTIONS, transformUrl, URL_SAMPLE_INPUT } from "./url";
@@ -174,6 +175,39 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: runComparePreview,
   },
+  "jwt-decoder": {
+    slug: "jwt-decoder",
+    name: "JWT Decoder & Inspector",
+    shortName: "JWT",
+    badge: "Header & Claims",
+    tagline:
+      "Decode JWT headers and claims locally with live expiry checks and timestamp conversion.",
+    description:
+      "Inspect JSON Web Tokens (JWT) and Bearer headers 100% locally in your browser with Base64URL decoding, claim timestamps, and expiration checks.",
+    seoTitle: "JWT Decoder & Inspector — 100% Client-Side JSON Web Token Viewer",
+    seoDescription:
+      "Decode and inspect JWT headers, payload claims, and exp/iat/nbf timestamps strictly in your browser with zero server calls or token storage.",
+    keywords: [
+      "jwt decoder",
+      "jwt inspector",
+      "json web token decoder",
+      "bearer token decoder",
+      "offline jwt decoder",
+      "client-side jwt tool",
+    ],
+    language: "json",
+    inputLabel: "Encoded JWT",
+    outputLabel: "Decoded Payload",
+    inputPlaceholder: "Paste a JWT or Authorization: Bearer token...",
+    sampleInput: JWT_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_JWT_OPTIONS,
+    features: [
+      "Auto-strips Authorization: Bearer prefix and whitespace",
+      "Syntax-highlighted Header & Payload JSON with optional key sorting",
+      "Live Valid / Expired badge with local & UTC claim timestamps",
+    ],
+    run: runJwtPreview,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -182,6 +216,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["xml-formatter"],
   TOOL_REGISTRY["url-encoder"],
   TOOL_REGISTRY["string-compare"],
+  TOOL_REGISTRY["jwt-decoder"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

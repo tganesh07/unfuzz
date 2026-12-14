@@ -74,6 +74,17 @@ export function CompareIcon(props: IconProps) {
   );
 }
 
+export function JwtIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <circle cx="8.5" cy="12" r="4" />
+      <path d="M12.5 12H21" />
+      <path d="M17.5 12v3" />
+      <path d="M20.5 12v2" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -86,6 +97,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <UrlIcon {...props} />;
     case "string-compare":
       return <CompareIcon {...props} />;
+    case "jwt-decoder":
+      return <JwtIcon {...props} />;
   }
 }
 

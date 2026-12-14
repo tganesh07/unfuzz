@@ -3,7 +3,8 @@ export type ToolSlug =
   | "json-formatter"
   | "xml-formatter"
   | "url-encoder"
-  | "string-compare";
+  | "string-compare"
+  | "jwt-decoder";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -67,12 +68,17 @@ export interface CompareOptions {
   viewMode: CompareViewMode;
 }
 
+export interface JwtDecoderOptions {
+  sortKeys: boolean;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
   "xml-formatter": XmlFormatterOptions;
   "url-encoder": UrlEncoderOptions;
   "string-compare": CompareOptions;
+  "jwt-decoder": JwtDecoderOptions;
 };
 
 export interface FormatError {
