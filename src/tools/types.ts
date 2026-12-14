@@ -9,7 +9,8 @@ export type ToolSlug =
   | "json-converter"
   | "regex-tester"
   | "hash-generator"
-  | "timestamp";
+  | "timestamp"
+  | "cron-parser";
 
 export type EditorLanguage = "sql" | "json" | "xml" | "plain";
 
@@ -122,6 +123,13 @@ export interface TimestampOptions {
   assumeUtcForNaive: boolean;
 }
 
+export type CronTimezoneMode = "utc" | "local";
+
+export interface CronParserOptions {
+  timezone: CronTimezoneMode;
+  runCount: number;
+}
+
 export type ToolOptionsMap = {
   "sql-formatter": SqlFormatterOptions;
   "json-formatter": JsonFormatterOptions;
@@ -134,6 +142,7 @@ export type ToolOptionsMap = {
   "regex-tester": RegexTesterOptions;
   "hash-generator": HashGeneratorOptions;
   timestamp: TimestampOptions;
+  "cron-parser": CronParserOptions;
 };
 
 export interface FormatError {

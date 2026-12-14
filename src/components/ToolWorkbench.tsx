@@ -64,6 +64,7 @@ interface ToolWorkbenchProps {
     | "regex-tester"
     | "hash-generator"
     | "timestamp"
+    | "cron-parser"
   >;
 }
 

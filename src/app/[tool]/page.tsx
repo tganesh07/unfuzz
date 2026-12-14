@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CompareWorkbench } from "@/components/CompareWorkbench";
+import { CronWorkbench } from "@/components/CronWorkbench";
 import { HashWorkbench } from "@/components/HashWorkbench";
 import { ToolIcon } from "@/components/Icons";
 import { JwtWorkbench } from "@/components/JwtWorkbench";
@@ -104,6 +105,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <HashWorkbench />
         ) : tool.slug === "timestamp" ? (
           <TimestampWorkbench />
+        ) : tool.slug === "cron-parser" ? (
+          <CronWorkbench />
         ) : (
           <ToolWorkbench slug={tool.slug} />
         )}
