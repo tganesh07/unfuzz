@@ -1,4 +1,9 @@
 import {
+  BASE64_SAMPLE_INPUT,
+  DEFAULT_BASE64_OPTIONS,
+  transformBase64,
+} from "./base64";
+import {
   DEFAULT_COMPARE_OPTIONS,
   DEFAULT_COMPARE_SAMPLE,
   runComparePreview,
@@ -208,6 +213,39 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     ],
     run: runJwtPreview,
   },
+  base64: {
+    slug: "base64",
+    name: "Base64 Encode / Decode",
+    shortName: "Base64",
+    badge: "Std & URL-Safe",
+    tagline:
+      "Encode and decode UTF-8 text in Standard or URL-safe Base64 with one-click swap.",
+    description:
+      "UTF-8 safe Base64 encoding and decoding for Kubernetes Secrets, Basic Auth headers, and API payloads—100% locally in your browser.",
+    seoTitle: "Base64 Encoder & Decoder — UTF-8 & URL-Safe Base64 Tool",
+    seoDescription:
+      "Encode and decode Standard or URL-safe Base64 strings with UTF-8 safety, optional padding removal, and 76-char MIME wrapping 100% locally.",
+    keywords: [
+      "base64 encoder",
+      "base64 decoder",
+      "base64url",
+      "utf-8 base64",
+      "kubernetes secret base64",
+      "client-side base64 tool",
+    ],
+    language: "plain",
+    inputLabel: "Source Text / Base64",
+    outputLabel: "Result",
+    inputPlaceholder: "Paste plain text or Base64 string to encode/decode...",
+    sampleInput: BASE64_SAMPLE_INPUT,
+    defaultOptions: DEFAULT_BASE64_OPTIONS,
+    features: [
+      "Standard (+/) and URL-safe (-_) Base64 variants",
+      "Full UTF-8 support, optional no-padding & 76-char line wrap",
+      "One-click Swap to immediately round-trip Encode ↔ Decode",
+    ],
+    run: transformBase64,
+  },
 };
 
 export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
@@ -217,6 +255,7 @@ export const TOOLS: ReadonlyArray<AnyToolDefinition> = [
   TOOL_REGISTRY["url-encoder"],
   TOOL_REGISTRY["string-compare"],
   TOOL_REGISTRY["jwt-decoder"],
+  TOOL_REGISTRY["base64"],
 ];
 
 export const TOOL_SLUGS: ReadonlyArray<ToolSlug> = TOOLS.map((tool) => tool.slug);

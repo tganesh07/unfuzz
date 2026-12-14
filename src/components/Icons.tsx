@@ -85,6 +85,17 @@ export function JwtIcon(props: IconProps) {
   );
 }
 
+export function Base64Icon(props: IconProps) {
+  return (
+    <svg {...baseProps} width={20} height={20} {...props}>
+      <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+      <path d="M8 9.5h2.5a1.25 1.25 0 0 1 0 2.5H8v-2.5Z" />
+      <path d="M8 12h3a1.25 1.25 0 0 1 0 2.5H8V12Z" />
+      <path d="M16 9.5l-2.5 3.5h3.2M16 9.5v5" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
   switch (slug) {
     case "sql-formatter":
@@ -99,6 +110,8 @@ export function ToolIcon({ slug, ...props }: IconProps & { slug: ToolSlug }) {
       return <CompareIcon {...props} />;
     case "jwt-decoder":
       return <JwtIcon {...props} />;
+    case "base64":
+      return <Base64Icon {...props} />;
   }
 }
 
