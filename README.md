@@ -23,6 +23,15 @@
 | **Text Cleaner & SQL IN Builder** | `/text-tools/` | Trim, deduplicate, natural-sort, change case, and convert raw lists into SQL `IN (...)` clauses, JSON arrays, or CSV |
 | **UUID & Secret Generator** | `/generators/` | CSPRNG UUID v7 (time-ordered), UUID v4, prefixed URL-safe API keys, hex secrets, and unbiased passwords with entropy calculation |
 
+## Keyboard Shortcuts
+
+- `⌘K` / `Ctrl+K` — Open Quick Tool Switcher (search across all 14 tools)
+- `↑` / `↓` + `Enter` — Navigate and jump to the selected tool
+- `⌘⇧L` / `Ctrl+Shift+L` — Toggle Dark / Light theme
+- `Alt+H` — Go to Unfuzz Home directory
+- `?` — Open Keyboard Shortcuts help modal (outside inputs & editors)
+- `Esc` — Close open palette, menu, or modal
+
 ## Privacy Guarantees
 
 - **100% Client-Side Execution**: Every parser, formatter, diff engine, and validator runs locally inside your browser tab.
