@@ -173,7 +173,7 @@ export function CommandPalette() {
       actionItems.push({
         id: "action-home",
         label: "Home Directory",
-        subtitle: "Browse all 14 Unfuzz developer tools",
+        subtitle: "Browse all Unfuzz developer tools by section",
         badge: "Alt+H",
         kind: "action",
         onSelect: () => {

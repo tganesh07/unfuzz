@@ -4,24 +4,24 @@ import type { AnyToolDefinition, ToolSlug } from "./types";
 export const OPEN_PALETTE_EVENT = "unfuzz-open-palette";
 export const OPEN_SHORTCUTS_EVENT = "unfuzz-open-shortcuts";
 
-export const PINNED_HEADER_SLUGS: ReadonlyArray<ToolSlug> = [
-  "sql-formatter",
-  "json-formatter",
-  "xml-formatter",
-  "string-compare",
-  "jwt-decoder",
-];
+export type ToolCategoryId =
+  | "formatter"
+  | "converter"
+  | "security"
+  | "utilities";
 
 export interface ToolCategoryGroup {
-  id: string;
+  id: ToolCategoryId;
   label: string;
+  description: string;
   slugs: ReadonlyArray<ToolSlug>;
 }
 
 export const TOOL_CATEGORIES: ReadonlyArray<ToolCategoryGroup> = [
   {
-    id: "format-compare",
-    label: "Format & Compare",
+    id: "formatter",
+    label: "Formatter",
+    description: "Beautify, validate, and diff SQL, JSON, XML, and raw code.",
     slugs: [
       "sql-formatter",
       "json-formatter",
@@ -30,18 +30,24 @@ export const TOOL_CATEGORIES: ReadonlyArray<ToolCategoryGroup> = [
     ],
   },
   {
-    id: "convert-clean",
-    label: "Convert & Clean",
+    id: "converter",
+    label: "Converter",
+    description:
+      "Convert data formats, encode strings, and clean lists into queries.",
     slugs: ["json-converter", "text-tools", "url-encoder", "base64"],
   },
   {
-    id: "security-crypto",
-    label: "Security & Crypto",
+    id: "security",
+    label: "Security",
+    description:
+      "Decode tokens, compute cryptographic hashes, and generate CSPRNG secrets.",
     slugs: ["jwt-decoder", "hash-generator", "generators"],
   },
   {
-    id: "inspect-schedule",
-    label: "Inspect & Schedule",
+    id: "utilities",
+    label: "Utilities",
+    description:
+      "Test regexes, convert timestamps across timezones, and explain cron schedules.",
     slugs: ["regex-tester", "timestamp", "cron-parser"],
   },
 ];
@@ -105,16 +111,33 @@ export function filterToolsForPalette(query: string): AnyToolDefinition[] {
   return scored.map((entry) => entry.tool);
 }
 
-export function getCategorizedTools(): Array<{
-  id: string;
+export interface CategorizedToolsGroup {
+  id: ToolCategoryId;
   label: string;
+  description: string;
   tools: AnyToolDefinition[];
-}> {
+}
+
+export function getCategorizedTools(): CategorizedToolsGroup[] {
   return TOOL_CATEGORIES.map((category) => ({
     id: category.id,
     label: category.label,
+    description: category.description,
     tools: category.slugs.map((slug) => TOOL_REGISTRY[slug]),
   }));
+}
+
+export function getCategoryForPathname(pathname: string): ToolCategoryId | null {
+  const normalized = pathname.replace(/^\/+|\/+$/g, "");
+  if (!normalized) {
+    return null;
+  }
+  for (const category of TOOL_CATEGORIES) {
+    if (category.slugs.includes(normalized as ToolSlug)) {
+      return category.id;
+    }
+  }
+  return null;
 }
 
 export function isEditableTarget(target: EventTarget | null): boolean {
