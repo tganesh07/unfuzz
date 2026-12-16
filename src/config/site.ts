@@ -19,9 +19,9 @@ export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const SITE_CONFIG = {
   name: "Unfuzz",
   packageName: "unfuzz",
-  tagline: "Precision formatting, encoding & diffing in your browser.",
+  tagline: "Precision formatting, conversion & security utilities in your browser.",
   description:
-    "Fast, privacy-first developer utilities for SQL, JSON, XML, URLs, and code diffs. 100% client-side execution with zero backend, zero tracking, and zero payload storage.",
+    "Fast, privacy-first developer utilities for formatting, converting, security inspection, and everyday debugging. 100% client-side execution with zero backend, zero tracking, and zero payload storage.",
   url: SITE_URL,
   author: "Unfuzz",
 } as const;

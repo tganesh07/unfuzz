@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  ArrowRightIcon,
-  CpuIcon,
-  LockIcon,
-  ShieldIcon,
-  ToolIcon,
-} from "@/components/Icons";
+import { HomeDirectory } from "@/components/HomeDirectory";
+import { CpuIcon, LockIcon, ShieldIcon } from "@/components/Icons";
 import { buildCanonicalUrl, SITE_CONFIG } from "@/config/site";
-import { TOOLS } from "@/tools/registry";
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} — Client-Side SQL, JSON, XML, URL & Diff Developer Tools`,
+  title: `${SITE_CONFIG.name} — Client-Side Formatting, Conversion & Security Developer Workbench`,
   description: SITE_CONFIG.description,
   alternates: {
     canonical: buildCanonicalUrl("/"),
@@ -40,68 +33,18 @@ export default function HomePage() {
             100% Client-Side · Zero Backend · Zero Tracking
           </span>
           <h1 className="hero-title">
-            Precision formatting &amp; encoding,{" "}
+            Precision developer tools,{" "}
             <span className="hero-title-accent">kept strictly local.</span>
           </h1>
           <p className="hero-subtitle">
-            Unfuzz is a focused browser workbench for SQL, JSON, XML, URLs, and
-            auto-formatted code diffs. Every keystroke is parsed, validated, and
-            formatted inside your tab—your payloads never leave your machine.
+            Unfuzz is a focused browser workbench for formatting, converting,
+            security inspection, and everyday debugging. Every keystroke runs
+            inside your tab—your payloads never leave your machine.
           </p>
         </div>
       </section>
 
-      <section className="directory-section" aria-labelledby="tools-heading">
-        <div className="container">
-          <div className="section-header">
-            <h2 id="tools-heading" className="section-title">
-              Developer Workbench
-            </h2>
-            <span className="section-count">{TOOLS.length} tools</span>
-          </div>
-
-          <div className="tools-grid">
-            {TOOLS.map((tool) => (
-              <Link
-                key={tool.slug}
-                href={`/${tool.slug}/`}
-                className="tool-card"
-              >
-                <div className="tool-card-top">
-                  <span className="tool-card-icon">
-                    <ToolIcon slug={tool.slug} />
-                  </span>
-                  <span className="tool-card-badge">{tool.badge}</span>
-                </div>
-
-                <div className="tool-card-body">
-                  <h3 className="tool-card-title">{tool.name}</h3>
-                  <p className="tool-card-tagline">{tool.tagline}</p>
-                  <ul className="tool-card-features">
-                    {tool.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="tool-card-footer">
-                  <span className="tool-card-route">/{tool.slug}/</span>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "6px",
-                    }}
-                  >
-                    Open tool
-                    <ArrowRightIcon />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeDirectory />
 
       <section className="privacy-section" aria-labelledby="privacy-heading">
         <div className="container">
@@ -113,7 +56,8 @@ export default function HomePage() {
                 </h2>
                 <p className="privacy-panel-subtitle">
                   Built as a static export with zero server endpoints, so
-                  sensitive queries and payloads stay in memory on your device.
+                  sensitive queries, tokens, and payloads stay strictly in
+                  memory on your device.
                 </p>
               </div>
             </div>
@@ -125,8 +69,8 @@ export default function HomePage() {
                 </div>
                 <h3>100% In-Browser Execution</h3>
                 <p>
-                  SQL formatting, JSON validation, DOMParser XML checks, and URL
-                  transforms execute synchronously in your browser runtime.
+                  Formatting, diffing, cryptographic hashing, JWT decoding, and
+                  regex evaluation execute locally inside your browser runtime.
                 </p>
               </article>
 

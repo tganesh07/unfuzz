@@ -2,13 +2,20 @@ import { describe, expect, it } from "vitest";
 import {
   filterToolsForPalette,
   getCategorizedTools,
-  PINNED_HEADER_SLUGS,
+  getCategoryForPathname,
   TOOL_CATEGORIES,
 } from "../commandPalette";
 import { TOOL_SLUGS, TOOLS } from "../registry";
 
 describe("command palette & navigation catalog", () => {
-  it("assigns every registered tool to exactly one navigation category", () => {
+  it("assigns every registered tool to exactly one of the 4 navigation sections", () => {
+    expect(TOOL_CATEGORIES.map((c) => c.label)).toEqual([
+      "Formatter",
+      "Converter",
+      "Security",
+      "Utilities",
+    ]);
+
     const categorizedSlugs = TOOL_CATEGORIES.flatMap((c) => c.slugs);
     expect(categorizedSlugs).toHaveLength(TOOLS.length);
     expect(new Set(categorizedSlugs).size).toBe(TOOLS.length);
@@ -17,12 +24,13 @@ describe("command palette & navigation catalog", () => {
       expect(categorizedSlugs).toContain(slug);
     }
 
-    for (const pinned of PINNED_HEADER_SLUGS) {
-      expect(TOOL_SLUGS).toContain(pinned);
-    }
-
     const groups = getCategorizedTools();
-    expect(groups.length).toBe(4);
+    expect(groups).toHaveLength(4);
+    expect(getCategoryForPathname("/sql-formatter/")).toBe("formatter");
+    expect(getCategoryForPathname("/base64/")).toBe("converter");
+    expect(getCategoryForPathname("/jwt-decoder/")).toBe("security");
+    expect(getCategoryForPathname("/cron-parser/")).toBe("utilities");
+    expect(getCategoryForPathname("/")).toBeNull();
   });
 
   it("filters and ranks tools accurately by name, slug, and keywords", () => {
