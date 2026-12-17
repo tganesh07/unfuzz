@@ -10,13 +10,7 @@ import {
   OPEN_PALETTE_EVENT,
   type ToolCategoryId,
 } from "@/tools/commandPalette";
-import {
-  ChevronDownIcon,
-  CloseIcon,
-  MenuIcon,
-  SearchIcon,
-  ToolIcon,
-} from "./Icons";
+import { CloseIcon, MenuIcon, SearchIcon, ToolIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
@@ -116,21 +110,21 @@ export function Header() {
                 <Image
                   src="/brand/unfuzz-mark-dark.png"
                   alt=""
-                  width={30}
-                  height={30}
+                  width={26}
+                  height={26}
                   priority
                   className="brand-logo-img brand-logo-dark"
                 />
                 <Image
                   src="/brand/unfuzz-mark-light.png"
                   alt=""
-                  width={30}
-                  height={30}
+                  width={26}
+                  height={26}
                   priority
                   className="brand-logo-img brand-logo-light"
                 />
               </span>
-              <span className="brand-wordmark">UNFUZZ</span>
+              <span className="brand-wordmark">Unfuzz</span>
             </Link>
           </div>
 
@@ -167,11 +161,11 @@ export function Header() {
                     type="button"
                     className="nav-link nav-dropdown-trigger"
                     data-active={isOpen || isCurrentSection ? "true" : "false"}
+                    data-current={isCurrentSection ? "true" : "false"}
                     aria-expanded={isOpen}
                     aria-haspopup="menu"
                     onClick={() => {
                       clearCloseTimer();
-                      // Prevent immediate close if pointerEnter just opened it
                       if (
                         isOpen &&
                         Date.now() - openedByHoverAtRef.current < 220
@@ -184,12 +178,6 @@ export function Header() {
                     }}
                   >
                     <span>{group.label}</span>
-                    <ChevronDownIcon
-                      width={13}
-                      height={13}
-                      className="nav-chevron"
-                      data-open={isOpen ? "true" : "false"}
-                    />
                   </button>
 
                   {isOpen ? (
@@ -199,14 +187,6 @@ export function Header() {
                       role="menu"
                       aria-label={`${group.label} tools`}
                     >
-                      <div className="cat-dropdown-header">
-                        <span className="cat-dropdown-title">
-                          {group.label}
-                        </span>
-                        <span className="cat-dropdown-desc">
-                          {group.description}
-                        </span>
-                      </div>
                       <div className="cat-dropdown-list">
                         {group.tools.map((tool) => {
                           const href = `/${tool.slug}/`;
@@ -224,16 +204,16 @@ export function Header() {
                               <span className="cat-dropdown-icon">
                                 <ToolIcon
                                   slug={tool.slug}
-                                  width={16}
-                                  height={16}
+                                  width={15}
+                                  height={15}
                                 />
                               </span>
                               <span className="cat-dropdown-copy">
                                 <span className="cat-dropdown-name">
                                   {tool.name}
                                 </span>
-                                <span className="cat-dropdown-badge">
-                                  {tool.badge}
+                                <span className="cat-dropdown-sub">
+                                  {tool.tagline}
                                 </span>
                               </span>
                             </Link>
@@ -252,21 +232,12 @@ export function Header() {
               type="button"
               className="cmd-k-trigger"
               onClick={handleOpenPalette}
-              aria-label="Open quick tool switcher (Cmd+K or Ctrl+K)"
-              title="Quick tool switcher (⌘K / Ctrl+K)"
+              aria-label="Search tools (Cmd+K or Ctrl+K)"
+              title="Search tools (⌘K / Ctrl+K)"
             >
-              <SearchIcon width={14} height={14} />
-              <span className="cmd-k-label">Search</span>
-              <kbd className="kbd-chip">⌘K</kbd>
+              <SearchIcon width={15} height={15} />
+              <kbd className="kbd-ghost">⌘K</kbd>
             </button>
-
-            <span
-              className="privacy-badge-header"
-              title="All processing runs locally in your browser with zero server calls."
-            >
-              <span className="privacy-dot" aria-hidden="true" />
-              <span>100% Local</span>
-            </span>
             <ThemeToggle />
           </div>
         </div>
@@ -299,19 +270,19 @@ export function Header() {
                   <Image
                     src="/brand/unfuzz-mark-dark.png"
                     alt=""
-                    width={26}
-                    height={26}
+                    width={24}
+                    height={24}
                     className="brand-logo-img brand-logo-dark"
                   />
                   <Image
                     src="/brand/unfuzz-mark-light.png"
                     alt=""
-                    width={26}
-                    height={26}
+                    width={24}
+                    height={24}
                     className="brand-logo-img brand-logo-light"
                   />
                 </span>
-                <span className="brand-wordmark">UNFUZZ</span>
+                <span className="brand-wordmark">Unfuzz</span>
               </Link>
               <button
                 type="button"
@@ -340,7 +311,7 @@ export function Header() {
                           data-active={active ? "true" : "false"}
                           onClick={() => setDrawerOpen(false)}
                         >
-                          <ToolIcon slug={tool.slug} width={16} height={16} />
+                          <ToolIcon slug={tool.slug} width={15} height={15} />
                           <span>{tool.name}</span>
                         </Link>
                       );

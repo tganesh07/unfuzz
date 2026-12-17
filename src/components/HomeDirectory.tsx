@@ -24,7 +24,7 @@ export function HomeDirectory() {
   );
 
   return (
-    <section className="directory-section" aria-label="Developer tools directory">
+    <section className="directory-section" aria-label="Developer tools">
       <div className="container">
         <div
           className="directory-filter-bar"
@@ -65,7 +65,6 @@ export function HomeDirectory() {
             >
               <div className="section-header">
                 <h2 className="section-title">{group.label}</h2>
-                <p className="section-subtitle">{group.description}</p>
               </div>
 
               <div className="tools-grid">
@@ -77,22 +76,16 @@ export function HomeDirectory() {
                   >
                     <div className="tool-card-top">
                       <span className="tool-card-icon">
-                        <ToolIcon slug={tool.slug} />
+                        <ToolIcon slug={tool.slug} width={18} height={18} />
                       </span>
-                      <span className="tool-card-badge">{tool.badge}</span>
+                      <span className="tool-card-arrow" aria-hidden="true">
+                        <ArrowRightIcon width={14} height={14} />
+                      </span>
                     </div>
 
                     <div className="tool-card-body">
                       <h3 className="tool-card-title">{tool.name}</h3>
                       <p className="tool-card-tagline">{tool.tagline}</p>
-                    </div>
-
-                    <div className="tool-card-footer">
-                      <span className="tool-card-route">/{tool.slug}/</span>
-                      <span className="tool-card-cta">
-                        Open
-                        <ArrowRightIcon />
-                      </span>
                     </div>
                   </Link>
                 ))}
