@@ -27,7 +27,7 @@ const UNIT_OPTIONS: ReadonlyArray<{ value: TimestampUnitMode; label: string }> =
 ];
 
 export function TimestampWorkbench() {
-  const [input, setInput] = useState<string>(TIMESTAMP_SAMPLE_INPUT);
+  const [input, setInput] = useState<string>("");
   const [options, setOptions] = useState<TimestampOptions>(
     DEFAULT_TIMESTAMP_OPTIONS,
   );
@@ -204,7 +204,7 @@ export function TimestampWorkbench() {
             className="ts-main-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="e.g. 1768487400, 1768487400000, 2026-01-15T14:30:00Z, 2026-01-15 14:30:00"
+            placeholder="1768487400 or 2026-01-15T14:30:00Z"
             spellCheck={false}
           />
           {parsed.ok ? (
@@ -238,7 +238,11 @@ export function TimestampWorkbench() {
         </div>
       ) : null}
 
-      {!parsed.ok ? (
+      {input.trim().length === 0 ? (
+        <div className="workbench-empty-state">
+          Enter a Unix timestamp or date string above, or click <strong>Now</strong> to convert the current time.
+        </div>
+      ) : !parsed.ok ? (
         <div className="error-banner" role="alert">
           <AlertIcon />
           <div className="error-banner-body">
@@ -351,12 +355,19 @@ export function TimestampWorkbench() {
       )}
 
       <div className="workbench-footer">
-        <span className="status-indicator" data-state={parsed.ok ? "ok" : "error"}>
+        <span
+          className="status-indicator"
+          data-state={
+            input.trim().length === 0 ? "idle" : parsed.ok ? "ok" : "error"
+          }
+        >
           <span className="status-dot" />
           <span>
-            {parsed.ok
-              ? `Converted (${parsed.detectedFormat})`
-              : "Invalid timestamp or date string"}
+            {input.trim().length === 0
+              ? "Ready"
+              : parsed.ok
+                ? `Converted (${parsed.detectedFormat})`
+                : "Invalid timestamp or date string"}
           </span>
         </span>
         <span>All conversions use native browser Intl &amp; Date APIs</span>

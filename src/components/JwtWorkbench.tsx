@@ -36,7 +36,7 @@ export function JwtWorkbench() {
     () => false,
   );
   const [nowMs, setNowMs] = useState<number>(STATIC_FALLBACK_NOW_MS);
-  const [input, setInput] = useState<string>(JWT_SAMPLE_INPUT);
+  const [input, setInput] = useState<string>("");
   const [options, setOptions] = useState<JwtDecoderOptions>(DEFAULT_JWT_OPTIONS);
   const [copiedTarget, setCopiedTarget] = useState<"payload" | "header" | null>(
     null,

@@ -9,7 +9,6 @@ import {
   COMPARE_SAMPLES,
   computeCompareResult,
   DEFAULT_COMPARE_OPTIONS,
-  DEFAULT_COMPARE_SAMPLE,
   type CompareSamplePair,
   type DiffTokenSegment,
   type DisplaySplitItem,
@@ -70,8 +69,8 @@ interface CompareInputs {
 
 export function CompareWorkbench() {
   const [inputs, setInputs] = useState<CompareInputs>({
-    left: DEFAULT_COMPARE_SAMPLE.left,
-    right: DEFAULT_COMPARE_SAMPLE.right,
+    left: "",
+    right: "",
   });
   const [options, setOptions] = useState<CompareOptions>(DEFAULT_COMPARE_OPTIONS);
   const [userChangesOnly, setUserChangesOnly] = useState<boolean | null>(null);

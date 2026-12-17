@@ -1628,6 +1628,14 @@ kbd {
   color: var(--text-muted);
 }
 
+.workbench-empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background-color: var(--bg-surface);
+}
+
 .regex-mark {
   background-color: rgba(228, 162, 152, 0.28);
   color: inherit;

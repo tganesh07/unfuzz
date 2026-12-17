@@ -73,7 +73,7 @@ interface ToolWorkbenchProps {
 export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
   const tool = TOOL_REGISTRY[slug];
 
-  const [input, setInput] = useState<string>(tool.sampleInput);
+  const [input, setInput] = useState<string>("");
   const [sqlOptions, setSqlOptions] =
     useState<SqlFormatterOptions>(DEFAULT_SQL_OPTIONS);
   const [jsonOptions, setJsonOptions] =
@@ -899,7 +899,15 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
               onChange={setInput}
               language={inputLanguage}
               sqlDialect={effectiveSqlDialect}
-              placeholder={tool.inputPlaceholder}
+              placeholder={
+                slug === "json-converter"
+                  ? convertOptions.direction === "yaml-to-json"
+                    ? "id: 100\nname: Alex"
+                    : convertOptions.direction === "csv-to-json"
+                      ? "id,name\n100,Alex"
+                      : '{"id": 100, "name": "Alex"}'
+                  : tool.inputPlaceholder
+              }
               ariaLabel={tool.inputLabel}
             />
           </div>
