@@ -30,7 +30,7 @@ export default function HomePage() {
         <div className="container home-hero-inner">
           <h1 className="hero-title">Clarity for your code.</h1>
           <p className="hero-subtitle">
-            Format, convert, and inspect. Entirely on your device.
+            Format, convert, and inspect. Entirely in your browser.
           </p>
         </div>
       </section>
@@ -41,7 +41,7 @@ export default function HomePage() {
         <div className="container">
           <div className="privacy-strip">
             <div className="privacy-point">
-              <h2>On-device.</h2>
+              <h2>In your browser.</h2>
               <p>Every parser, diff, and hash runs inside your tab.</p>
             </div>
             <div className="privacy-point">

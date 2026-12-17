@@ -2271,40 +2271,43 @@ kbd {
 
 .cat-dropdown {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%);
-  width: 320px;
-  padding: 8px;
+  width: 268px;
+  padding: 6px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
   box-shadow: var(--shadow-md);
+  overflow: hidden;
   z-index: 80;
 }
 
 .cat-dropdown[data-wide="true"] {
-  width: min(580px, 90vw);
+  width: min(520px, 90vw);
 }
 
 .cat-dropdown-list {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
 
 .cat-dropdown[data-wide="true"] .cat-dropdown-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 8px;
+  gap: 3px 6px;
 }
 
 .cat-dropdown-link {
   display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 9px 10px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
+  overflow: hidden;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
@@ -2319,16 +2322,15 @@ kbd {
 }
 
 .cat-dropdown-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
   background-color: var(--bg-elevated);
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
   transition: color 0.14s ease, background-color 0.14s ease;
 }
 
@@ -2338,14 +2340,8 @@ kbd {
   background-color: var(--accent-soft);
 }
 
-.cat-dropdown-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
 .cat-dropdown-name {
+  min-width: 0;
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-primary);
@@ -2356,14 +2352,6 @@ kbd {
 
 .cat-dropdown-link[data-active="true"] .cat-dropdown-name {
   color: var(--accent);
-}
-
-.cat-dropdown-sub {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* Compact / Mobile Slide-Over Categorized Drawer */

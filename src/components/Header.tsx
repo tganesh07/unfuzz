@@ -208,13 +208,8 @@ export function Header() {
                                   height={15}
                                 />
                               </span>
-                              <span className="cat-dropdown-copy">
-                                <span className="cat-dropdown-name">
-                                  {tool.name}
-                                </span>
-                                <span className="cat-dropdown-sub">
-                                  {tool.tagline}
-                                </span>
+                              <span className="cat-dropdown-name">
+                                {tool.name}
                               </span>
                             </Link>
                           );
