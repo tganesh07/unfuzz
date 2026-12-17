@@ -59,7 +59,7 @@ const CASE_MODES: ReadonlyArray<{ value: TextCaseMode; label: string }> = [
 ];
 
 export function TextToolsWorkbench() {
-  const [input, setInput] = useState<string>(TEXT_TOOLS_SAMPLE_INPUT);
+  const [input, setInput] = useState<string>("");
   const [options, setOptions] = useState<TextToolsOptions>(
     DEFAULT_TEXT_TOOLS_OPTIONS,
   );
@@ -363,7 +363,7 @@ export function TextToolsWorkbench() {
               value={input}
               onChange={setInput}
               language="plain"
-              placeholder="Paste IDs, emails, column values, or raw lines..."
+              placeholder={"ord_1001\nord_1002\nord_1003"}
               ariaLabel="Raw list input"
             />
           </div>

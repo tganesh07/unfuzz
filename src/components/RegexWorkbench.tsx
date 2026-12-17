@@ -8,7 +8,6 @@ import {
   DEFAULT_REGEX_OPTIONS,
   REGEX_FLAGS,
   REGEX_PRESETS,
-  REGEX_SAMPLE_INPUT,
   runRegexTest,
   type RegexPreset,
 } from "@/tools/regex";
@@ -22,10 +21,12 @@ import {
 } from "./Icons";
 
 export function RegexWorkbench() {
-  const [text, setText] = useState<string>(REGEX_SAMPLE_INPUT);
-  const [options, setOptions] = useState<RegexTesterOptions>(
-    DEFAULT_REGEX_OPTIONS,
-  );
+  const [text, setText] = useState<string>("");
+  const [options, setOptions] = useState<RegexTesterOptions>({
+    ...DEFAULT_REGEX_OPTIONS,
+    pattern: "",
+    replacement: "",
+  });
   const [showReplace, setShowReplace] = useState(false);
   const [copiedTarget, setCopiedTarget] = useState<"matches" | "replaced" | null>(
     null,
@@ -160,7 +161,7 @@ export function RegexWorkbench() {
             onChange={(e) =>
               setOptions((prev) => ({ ...prev, pattern: e.target.value }))
             }
-            placeholder="Enter regular expression pattern..."
+            placeholder="\\b\\w+@\\w+\\.\\w+\\b"
             aria-label="Regular expression pattern"
             spellCheck={false}
           />
@@ -324,7 +325,7 @@ export function RegexWorkbench() {
               className="regex-textarea"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="Paste logs, text, or code to test against your pattern..."
+              placeholder="Contact support@example.com for help"
               aria-label="Test string"
               spellCheck={false}
             />

@@ -21,7 +21,7 @@ import {
 } from "./Icons";
 
 export function HashWorkbench() {
-  const [input, setInput] = useState<string>(HASH_SAMPLE_INPUT);
+  const [input, setInput] = useState<string>("");
   const [options, setOptions] = useState<HashGeneratorOptions>(
     DEFAULT_HASH_OPTIONS,
   );
@@ -213,7 +213,7 @@ export function HashWorkbench() {
           className="jwt-token-textarea"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Paste text, JSON webhook payload, or string to hash locally..."
+          placeholder="Hello, Unfuzz!"
           aria-label="Text to hash"
           spellCheck={false}
           rows={4}
@@ -221,40 +221,46 @@ export function HashWorkbench() {
       </div>
 
       {/* Digests Grid */}
-      <div className="hash-results-list">
-        {entries.map((entry) => {
-          const isMatched = matchedEntry?.id === entry.id;
-          return (
-            <div
-              key={entry.id}
-              className={`hash-row${isMatched ? " hash-row-matched" : ""}`}
-            >
-              <div className="hash-row-meta">
-                <span className="hash-alg-label">{entry.label}</span>
-                <span className="pane-lang-tag">{entry.bits}-bit</span>
-                {entry.isHmac && (
-                  <span className="jwt-status-badge jwt-status-valid">HMAC</span>
-                )}
-                {entry.note && (
-                  <span className="hash-note-text">{entry.note}</span>
-                )}
+      {settledInput.length === 0 ? (
+        <div className="workbench-empty-state">
+          Enter text above to compute SHA-256, SHA-512, MD5, and HMAC digests.
+        </div>
+      ) : (
+        <div className="hash-results-list">
+          {entries.map((entry) => {
+            const isMatched = matchedEntry?.id === entry.id;
+            return (
+              <div
+                key={entry.id}
+                className={`hash-row${isMatched ? " hash-row-matched" : ""}`}
+              >
+                <div className="hash-row-meta">
+                  <span className="hash-alg-label">{entry.label}</span>
+                  <span className="pane-lang-tag">{entry.bits}-bit</span>
+                  {entry.isHmac && (
+                    <span className="jwt-status-badge jwt-status-valid">HMAC</span>
+                  )}
+                  {entry.note && (
+                    <span className="hash-note-text">{entry.note}</span>
+                  )}
+                </div>
+                <div className="hash-row-value-wrap">
+                  <code className="hash-digest-value">{entry.value}</code>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => handleCopy(entry)}
+                    title={`Copy ${entry.label} digest`}
+                  >
+                    {copiedId === entry.id ? <CheckIcon /> : <CopyIcon />}
+                    <span>{copiedId === entry.id ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
               </div>
-              <div className="hash-row-value-wrap">
-                <code className="hash-digest-value">{entry.value}</code>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => handleCopy(entry)}
-                  title={`Copy ${entry.label} digest`}
-                >
-                  {copiedId === entry.id ? <CheckIcon /> : <CopyIcon />}
-                  <span>{copiedId === entry.id ? "Copied" : "Copy"}</span>
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Expected Hash Verifier */}
       <div className="hash-verify-bar">

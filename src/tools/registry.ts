@@ -73,7 +73,7 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     language: "sql",
     inputLabel: "SQL Input",
     outputLabel: "Formatted SQL",
-    inputPlaceholder: "Paste a SQL query to format locally...",
+    inputPlaceholder: "select * from EMPLOYEE WHERE ID = 100",
     sampleInput: SQL_SAMPLE_INPUT,
     defaultOptions: DEFAULT_SQL_OPTIONS,
     features: [
@@ -105,7 +105,7 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     language: "json",
     inputLabel: "JSON Input",
     outputLabel: "Formatted JSON",
-    inputPlaceholder: "Paste JSON payload to validate and format locally...",
+    inputPlaceholder: '{"id": 100, "name": "Alex", "active": true}',
     sampleInput: JSON_SAMPLE_INPUT,
     defaultOptions: DEFAULT_JSON_OPTIONS,
     features: [
@@ -137,7 +137,7 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     language: "xml",
     inputLabel: "XML Input",
     outputLabel: "Formatted XML",
-    inputPlaceholder: "Paste XML document to validate and format locally...",
+    inputPlaceholder: '<employee id="100"><name>Alex</name></employee>',
     sampleInput: XML_SAMPLE_INPUT,
     defaultOptions: DEFAULT_XML_OPTIONS,
     features: [
@@ -169,7 +169,7 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     language: "plain",
     inputLabel: "Source Text / URL",
     outputLabel: "Result",
-    inputPlaceholder: "Paste a URL, query parameter, or encoded string...",
+    inputPlaceholder: "https://example.com/search?q=hello world&page=1",
     sampleInput: URL_SAMPLE_INPUT,
     defaultOptions: DEFAULT_URL_OPTIONS,
     features: [
@@ -271,7 +271,7 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     language: "plain",
     inputLabel: "Source Text / Base64",
     outputLabel: "Result",
-    inputPlaceholder: "Paste plain text or Base64 string to encode/decode...",
+    inputPlaceholder: "Hello, Unfuzz!",
     sampleInput: BASE64_SAMPLE_INPUT,
     defaultOptions: DEFAULT_BASE64_OPTIONS,
     features: [
@@ -304,7 +304,7 @@ export const TOOL_REGISTRY: { [K in ToolSlug]: ToolDefinition<K> } = {
     language: "json",
     inputLabel: "Source Data",
     outputLabel: "Converted Output",
-    inputPlaceholder: "Paste JSON, YAML, or CSV to convert locally...",
+    inputPlaceholder: '{"id": 100, "name": "Alex"}',
     sampleInput: JSON_CONVERTER_SAMPLE_INPUT,
     defaultOptions: DEFAULT_JSON_CONVERTER_OPTIONS,
     features: [

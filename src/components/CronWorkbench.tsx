@@ -13,7 +13,7 @@ import { AlertIcon, CheckIcon, CopyIcon, SparkleIcon, TrashIcon } from "./Icons"
 const INITIAL_ANCHOR_MS = 1_767_225_600_000;
 
 export function CronWorkbench() {
-  const [expression, setExpression] = useState<string>(CRON_SAMPLE_INPUT);
+  const [expression, setExpression] = useState<string>("");
   const [options, setOptions] = useState<CronParserOptions>(DEFAULT_CRON_OPTIONS);
   const [nowMs, setNowMs] = useState<number>(INITIAL_ANCHOR_MS);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -141,7 +141,7 @@ export function CronWorkbench() {
             className="cron-expr-input"
             value={expression}
             onChange={(e) => setExpression(e.target.value)}
-            placeholder="e.g. 30 9 * * 1-5 or @daily"
+            placeholder="30 9 * * 1-5"
             spellCheck={false}
           />
           {result.ok && result.macroExpandedFrom ? (
@@ -164,7 +164,11 @@ export function CronWorkbench() {
         </div>
       </div>
 
-      {!result.ok ? (
+      {expression.trim().length === 0 ? (
+        <div className="workbench-empty-state">
+          Enter a 5-field cron expression above or choose a preset to preview upcoming runs.
+        </div>
+      ) : !result.ok ? (
         <div className="error-banner" role="alert">
           <AlertIcon />
           <div className="error-banner-body">
@@ -253,13 +257,21 @@ export function CronWorkbench() {
       <div className="workbench-footer">
         <span
           className="status-indicator"
-          data-state={result.ok ? "ok" : "error"}
+          data-state={
+            expression.trim().length === 0
+              ? "idle"
+              : result.ok
+                ? "ok"
+                : "error"
+          }
         >
           <span className="status-dot" />
           <span>
-            {result.ok
-              ? `Valid cron expression (${result.normalized})`
-              : "Invalid cron expression"}
+            {expression.trim().length === 0
+              ? "Ready"
+              : result.ok
+                ? `Valid cron expression (${result.normalized})`
+                : "Invalid cron expression"}
           </span>
         </span>
         <span>Supports 5-field POSIX cron, JAN–DEC, SUN–SAT &amp; @macros</span>
