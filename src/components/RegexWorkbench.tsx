@@ -381,7 +381,7 @@ export function RegexWorkbench() {
 
       {/* Capture Groups & Match Breakdown */}
       {result.ok && result.matches.length > 0 && (
-        <div className="jwt-inspector">
+        <div className="jwt-inspector motion-reveal">
           <div className="jwt-inspector-header">
             <span className="pane-title">
               <span>Matches &amp; Capture Groups</span>

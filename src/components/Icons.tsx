@@ -256,7 +256,7 @@ export function CopyIcon(props: IconProps) {
 
 export function CheckIcon(props: IconProps) {
   return (
-    <svg {...baseProps} width={14} height={14} {...props}>
+    <svg {...baseProps} width={14} height={14} {...props} className="icon-check">
       <path d="m5 12.5 4.2 4.2L19 7" />
     </svg>
   );
@@ -273,7 +273,7 @@ export function PasteIcon(props: IconProps) {
 
 export function SwapIcon(props: IconProps) {
   return (
-    <svg {...baseProps} width={14} height={14} {...props}>
+    <svg {...baseProps} width={14} height={14} {...props} className="icon-swap">
       <path d="m7 16-4-4 4-4" />
       <path d="M3 12h18" />
       <path d="m17 8 4 4-4 4" />
@@ -293,7 +293,7 @@ export function TrashIcon(props: IconProps) {
 
 export function SparkleIcon(props: IconProps) {
   return (
-    <svg {...baseProps} width={14} height={14} {...props}>
+    <svg {...baseProps} width={14} height={14} {...props} className="icon-spark">
       <path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" />
     </svg>
   );

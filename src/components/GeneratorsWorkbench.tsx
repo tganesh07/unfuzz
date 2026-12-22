@@ -9,6 +9,7 @@ import {
 } from "@/tools/generators";
 import type { GeneratorMode, GeneratorsOptions } from "@/tools/types";
 import { CheckIcon, CopyIcon, SparkleIcon } from "./Icons";
+import { replayClassAnimation } from "./motion";
 
 const COUNT_CHOICES = [1, 5, 10, 25, 50] as const;
 const SECRET_BYTE_CHOICES = [16, 24, 32, 48, 64] as const;
@@ -98,8 +99,11 @@ export function GeneratorsWorkbench() {
         <div className="toolbar-actions">
           <button
             type="button"
-            className="btn"
-            onClick={() => setSeed((n) => n + 1)}
+            className="btn btn-regenerate"
+            onClick={(event) => {
+              replayClassAnimation(event.currentTarget, "is-spinning");
+              setSeed((n) => n + 1);
+            }}
           >
             <SparkleIcon />
             <span>Regenerate</span>
@@ -321,7 +325,7 @@ export function GeneratorsWorkbench() {
         <span className="pane-metrics">{activeSpec.description}</span>
       </div>
 
-      <div className="gen-output-list">
+      <div key={seed} className="gen-output-list">
         {items.length === 0 ? (
           <div className="gen-row">
             <span className="regex-muted-msg">Generating locally...</span>

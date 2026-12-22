@@ -213,6 +213,7 @@ export function TimestampWorkbench() {
         </div>
 
         <div className="ts-live-strip">
+          <span className="ts-live-dot" aria-hidden="true" />
           <span className="ts-live-label">Current Unix Epoch:</span>
           <code className="ts-live-val">
             {clockReady ? liveEpochSec : "—"}
@@ -251,7 +252,7 @@ export function TimestampWorkbench() {
           </div>
         </div>
       ) : (
-        <div className="ts-results-grid">
+        <div className="ts-results-grid motion-reveal">
           {/* Standard Formats */}
           <div className="ts-panel">
             <div className="pane-header">
