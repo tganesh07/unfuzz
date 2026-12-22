@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 
 export type Theme = "dark" | "light";
 
@@ -44,8 +45,7 @@ function subscribeTheme(onStoreChange: () => void): () => void {
   const handleStorage = (event: StorageEvent) => {
     if (event.key === THEME_STORAGE_KEY) {
       const next: Theme = event.newValue === "light" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      onStoreChange();
+      applyTheme(next, { persist: false });
     }
   };
 
@@ -58,18 +58,57 @@ function subscribeTheme(onStoreChange: () => void): () => void {
   };
 }
 
-function applyTheme(next: Theme) {
-  if (typeof document !== "undefined") {
-    document.documentElement.dataset.theme = next;
+function readAppliedTheme(): Theme {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function commitTheme(next: Theme, persist: boolean) {
+  document.documentElement.dataset.theme = next;
+  if (persist) {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage access errors in private/restricted browser modes
+    }
   }
-  try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, next);
-  } catch {
-    // Ignore storage access errors in private/restricted browser modes
+  window.dispatchEvent(new Event(THEME_EVENT));
+}
+
+function applyTheme(next: Theme, options?: { persist?: boolean }) {
+  if (typeof document === "undefined") {
+    return;
   }
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event(THEME_EVENT));
+
+  const persist = options?.persist ?? true;
+  const root = document.documentElement;
+  const unchanged = readAppliedTheme() === next;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const startViewTransition = document.startViewTransition?.bind(document);
+
+  const commit = () => {
+    flushSync(() => {
+      commitTheme(next, persist);
+    });
+  };
+
+  if (unchanged || reduceMotion || typeof startViewTransition !== "function") {
+    if (!unchanged && !reduceMotion) {
+      root.classList.add("theme-shifting");
+      window.setTimeout(() => {
+        root.classList.remove("theme-shifting");
+      }, 500);
+    }
+    commit();
+    return;
   }
+
+  root.classList.add("theme-crossfade");
+  const transition = startViewTransition(commit);
+  void transition.finished.finally(() => {
+    root.classList.remove("theme-crossfade");
+  });
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

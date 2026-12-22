@@ -3170,6 +3170,23 @@ kbd {
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
+/* Theme changes crossfade so the light/dark luminance jump is gradual. */
+html.theme-crossfade::view-transition-old(root),
+html.theme-crossfade::view-transition-new(root) {
+  animation-duration: 480ms;
+  animation-timing-function: ease-in-out;
+  mix-blend-mode: normal;
+}
+
+html.theme-shifting,
+html.theme-shifting body,
+html.theme-shifting body * {
+  transition-property: background-color, color, border-color, outline-color,
+    fill, stroke, box-shadow, text-decoration-color;
+  transition-duration: 420ms;
+  transition-timing-function: ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
