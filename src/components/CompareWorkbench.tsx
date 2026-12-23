@@ -27,6 +27,7 @@ import type {
   EditorLanguage,
 } from "@/tools/types";
 import { CodeEditor } from "./CodeEditor";
+import { replayClassAnimation } from "./motion";
 import {
   AlertIcon,
   CheckIcon,
@@ -456,8 +457,11 @@ export function CompareWorkbench() {
 
           <button
             type="button"
-            className="btn"
-            onClick={handleSwap}
+            className="btn btn-swap"
+            onClick={(event) => {
+              replayClassAnimation(event.currentTarget, "is-spinning");
+              handleSwap();
+            }}
             disabled={!hasInputs}
             title="Swap Original and Modified panes"
           >

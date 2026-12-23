@@ -226,7 +226,7 @@ export function HashWorkbench() {
           Enter text above to compute SHA-256, SHA-512, MD5, and HMAC digests.
         </div>
       ) : (
-        <div className="hash-results-list">
+        <div className="hash-results-list motion-reveal">
           {entries.map((entry) => {
             const isMatched = matchedEntry?.id === entry.id;
             return (

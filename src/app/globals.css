@@ -725,7 +725,8 @@ kbd {
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease,
+    transform 0.14s ease;
 }
 
 .btn:hover:not(:disabled) {
@@ -962,6 +963,7 @@ kbd {
   height: 7px;
   border-radius: 50%;
   background-color: var(--text-muted);
+  transition: background-color 0.16s ease;
 }
 
 .status-pill[data-state="ok"] .status-dot {
@@ -1565,6 +1567,8 @@ kbd {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease,
+    transform 0.14s ease;
 }
 
 .regex-flag-btn[data-active="true"] {
@@ -1757,6 +1761,7 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .hash-row-matched {
@@ -2890,5 +2895,317 @@ kbd {
 
   .container {
     padding-inline: 14px;
+  }
+}
+
+/* Motion — short, compositor-only, and skipped for live editor content.
+ * Transform and opacity stay off the main thread. Reduced-motion users
+ * get the same states with no travel or looping. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 140ms;
+  --motion-base: 180ms;
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-menu {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes motion-dialog {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes motion-drawer {
+  from {
+    transform: translateX(-12px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.72) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes motion-swap {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes motion-spark {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(1.12);
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes motion-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes motion-hunk {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-live {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.hero-title,
+.hero-subtitle,
+.directory-filter-bar,
+.privacy-point,
+.tool-header,
+.workbench,
+.tool-details-grid,
+.not-found {
+  animation: motion-rise var(--motion-base) var(--ease-out) backwards;
+}
+
+.hero-subtitle,
+.directory-filter-bar {
+  animation-delay: 40ms;
+}
+
+.privacy-point:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.privacy-point:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.tools-grid .tool-card {
+  animation: motion-rise 220ms var(--ease-out) backwards;
+}
+
+.tools-grid .tool-card:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.tools-grid .tool-card:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.tools-grid .tool-card:nth-child(n + 4) {
+  animation-delay: 80ms;
+}
+
+.tool-card:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.nav-link[data-current="true"]::after {
+  transform-origin: left center;
+  animation: motion-underline var(--motion-base) var(--ease-out) backwards;
+}
+
+.cat-dropdown {
+  animation: motion-menu var(--motion-fast) var(--ease-out) backwards;
+}
+
+.nav-drawer-backdrop,
+.modal-backdrop {
+  animation: motion-fade var(--motion-fast) ease backwards;
+}
+
+.nav-drawer {
+  animation: motion-drawer var(--motion-base) var(--ease-out) backwards;
+}
+
+.palette-dialog {
+  animation: motion-dialog var(--motion-base) var(--ease-out) backwards;
+}
+
+.theme-toggle-icon,
+.icon-check {
+  animation: motion-pop var(--motion-base) var(--ease-out) backwards;
+}
+
+.btn:active:not(:disabled),
+.segmented-btn:active:not(:disabled),
+.toggle-chip:active:not(:disabled),
+.directory-filter-tab:active,
+.regex-flag-btn:active,
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.btn-swap.is-spinning .icon-swap {
+  animation: motion-swap 280ms var(--ease-out);
+}
+
+.btn-regenerate.is-spinning .icon-spark {
+  animation: motion-spark 280ms var(--ease-out);
+}
+
+.toggle-chip[data-checked="true"] .toggle-indicator {
+  animation: motion-pop var(--motion-fast) var(--ease-out) backwards;
+}
+
+.error-banner,
+.notice-banner,
+.large-payload-banner,
+.motion-reveal,
+.gen-output-list,
+.regex-matches-list,
+.cron-grid {
+  animation: motion-rise var(--motion-base) var(--ease-out) backwards;
+}
+
+.jwt-claim-card,
+.hash-results-list .hash-row,
+.cron-fields-list .cron-field-card {
+  animation: motion-rise 180ms var(--ease-out) backwards;
+}
+
+.jwt-claim-card:nth-child(2),
+.hash-results-list .hash-row:nth-child(2),
+.cron-fields-list .cron-field-card:nth-child(2) {
+  animation-delay: 24ms;
+}
+
+.jwt-claim-card:nth-child(3),
+.hash-results-list .hash-row:nth-child(3),
+.cron-fields-list .cron-field-card:nth-child(3) {
+  animation-delay: 48ms;
+}
+
+.jwt-claim-card:nth-child(n + 4),
+.hash-results-list .hash-row:nth-child(n + 4),
+.cron-fields-list .cron-field-card:nth-child(n + 4) {
+  animation-delay: 64ms;
+}
+
+.hash-row-matched {
+  animation: motion-rise 180ms var(--ease-out) backwards;
+}
+
+.diff-row-active td {
+  animation: motion-hunk 220ms ease backwards;
+}
+
+.ts-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--status-ok);
+  animation: motion-live 2.4s ease-in-out infinite;
+}
+
+.jwt-status-badge,
+.cron-field-token,
+.pane-lang-tag {
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+/* Theme changes crossfade so the light/dark luminance jump is gradual. */
+html.theme-crossfade::view-transition-old(root),
+html.theme-crossfade::view-transition-new(root) {
+  animation-duration: 480ms;
+  animation-timing-function: ease-in-out;
+  mix-blend-mode: normal;
+}
+
+html.theme-shifting,
+html.theme-shifting body,
+html.theme-shifting body * {
+  transition-property: background-color, color, border-color, outline-color,
+    fill, stroke, box-shadow, text-decoration-color;
+  transition-duration: 420ms;
+  transition-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tool-card:hover,
+  .tool-card:active,
+  .btn:active:not(:disabled),
+  .segmented-btn:active:not(:disabled),
+  .toggle-chip:active:not(:disabled),
+  .directory-filter-tab:active,
+  .regex-flag-btn:active,
+  .theme-toggle:active {
+    transform: none;
   }
 }

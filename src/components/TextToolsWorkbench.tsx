@@ -17,6 +17,7 @@ import type {
   TextToolsOptions,
 } from "@/tools/types";
 import { CodeEditor } from "./CodeEditor";
+import { replayClassAnimation } from "./motion";
 import {
   AlertIcon,
   CheckIcon,
@@ -244,8 +245,11 @@ export function TextToolsWorkbench() {
           </button>
           <button
             type="button"
-            className="btn"
-            onClick={handleSwap}
+            className="btn btn-swap"
+            onClick={(event) => {
+              replayClassAnimation(event.currentTarget, "is-spinning");
+              handleSwap();
+            }}
             disabled={!result.output}
           >
             <SwapIcon />

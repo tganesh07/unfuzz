@@ -17,9 +17,9 @@ export function ThemeToggle() {
       title={nextLabel}
     >
       {theme === "dark" ? (
-        <SunIcon width={16} height={16} />
+        <SunIcon className="theme-toggle-icon" width={16} height={16} />
       ) : (
-        <MoonIcon width={16} height={16} />
+        <MoonIcon className="theme-toggle-icon" width={16} height={16} />
       )}
     </button>
   );

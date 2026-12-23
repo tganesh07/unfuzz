@@ -360,7 +360,7 @@ export function JwtWorkbench() {
 
       {/* Registered Claims Inspector + Signature Note */}
       {decoded && (
-        <div className="jwt-inspector">
+        <div className="jwt-inspector motion-reveal">
           <div className="jwt-inspector-header">
             <span className="pane-title">
               <span>Standard Claims Inspector</span>

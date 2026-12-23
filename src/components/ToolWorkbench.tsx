@@ -40,6 +40,7 @@ import type {
 import { DEFAULT_URL_OPTIONS, transformUrl } from "@/tools/url";
 import { DEFAULT_XML_OPTIONS, formatXml } from "@/tools/xml";
 import { CodeEditor } from "./CodeEditor";
+import { replayClassAnimation } from "./motion";
 import {
   AlertIcon,
   CheckIcon,
@@ -792,8 +793,11 @@ export function ToolWorkbench({ slug }: ToolWorkbenchProps) {
 
           <button
             type="button"
-            className="btn"
-            onClick={handleSwap}
+            className="btn btn-swap"
+            onClick={(event) => {
+              replayClassAnimation(event.currentTarget, "is-spinning");
+              handleSwap();
+            }}
             disabled={!output && !isPending}
             title={
               slug === "url-encoder" || slug === "base64"

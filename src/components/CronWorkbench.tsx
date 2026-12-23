@@ -179,7 +179,7 @@ export function CronWorkbench() {
       ) : (
         <>
           {/* Human-Readable Summary Hero */}
-          <div className="cron-summary-banner">
+          <div className="cron-summary-banner motion-reveal">
             <span className="cron-summary-kicker">Plain-English Schedule</span>
             <p className="cron-summary-text">{result.summary}</p>
           </div>
@@ -220,7 +220,7 @@ export function CronWorkbench() {
                   {result.nextRuns.length} upcoming
                 </span>
               </div>
-              <div className="cron-runs-list">
+              <div className="cron-runs-list motion-reveal">
                 {result.nextRuns.length === 0 ? (
                   <p className="regex-muted-msg">
                     No matching runs found within the next 4 years (check impossible calendar dates like Feb 31).
